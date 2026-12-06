@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import paths
+from plaingh import paths
 
 
 class SanitizeTest(unittest.TestCase):
@@ -47,24 +47,24 @@ class SanitizeTest(unittest.TestCase):
 class VersionTest(unittest.TestCase):
     """The version must live outside __init__ so a shadowed package still works.
 
-    When a checkout directory is named ``ghdl`` and the current working
-    directory is its parent, Python resolves ``ghdl`` as a *namespace* package:
+    When a checkout directory is named ``plaingh`` and the current working
+    directory is its parent, Python resolves ``plaingh`` as a *namespace* package:
     ``__init__.py`` is skipped but submodules load.  Reading the version from
-    ``ghdl._version`` is what keeps ``python -m ghdl`` alive there.
+    ``plaingh._version`` is what keeps ``python -m plaingh`` alive there.
     """
 
     def test_version_is_importable_without_package_init(self):
         import importlib
 
-        module = importlib.import_module("ghdl._version")
+        module = importlib.import_module("plaingh._version")
         self.assertTrue(module.__version__)
         self.assertRegex(module.__version__, r"^\d+\.\d+\.\d+$")
 
     def test_package_reexports_the_same_version(self):
-        import ghdl
-        import ghdl._version
+        import plaingh
+        import plaingh._version
 
-        self.assertEqual(ghdl.__version__, ghdl._version.__version__)
+        self.assertEqual(plaingh.__version__, plaingh._version.__version__)
 
 
 class PathTest(unittest.TestCase):

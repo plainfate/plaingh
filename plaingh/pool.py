@@ -23,7 +23,7 @@ from . import messages
 from .paths import human_bytes, local_path, mkdirs_for, sanitize_path
 from .verify import OK, check_file
 
-STATE_DIR = ".ghdl"
+STATE_DIR = ".plaingh"
 FAILED_FILE = "failed.txt"
 RENAMED_FILE = "renamed.txt"
 SELECTED_FILE = "selected.txt"      # what this run asked for; `verify` uses it

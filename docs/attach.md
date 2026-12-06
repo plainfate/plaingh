@@ -1,8 +1,8 @@
-# 给下载好的仓库补 git 元数据（`ghdl attach`）
+# 给下载好的仓库补 git 元数据（`plaingh attach`）
 
 ## 为什么需要它
 
-`ghdl get` 只下载**工作树**（文件本身），这样最快，也没有 `.git`。
+`plaingh get` 只下载**工作树**（文件本身），这样最快，也没有 `.git`。
 但这也意味着：不能 `git log`、不能 `git diff`、更不能 `git push`。
 
 `attach` 解决的就是这件事：**补上提交历史，但不重下文件内容**。
@@ -10,13 +10,13 @@
 ## 怎么用
 
 ```powershell
-python -m ghdl attach owner/repo -d <目录>
+python -m plaingh attach owner/repo -d <目录>
 ```
 
 如果仓库有代理需求（GitHub 直连不通），指定元数据来源：
 
 ```powershell
-python -m ghdl attach owner/repo -d <目录> `
+python -m plaingh attach owner/repo -d <目录> `
   --remote https://gh-proxy.org/https://github.com/owner/repo.git
 ```
 
@@ -58,7 +58,7 @@ git push -u origin my-edits
 
 ### 1. 行尾（`core.autocrlf`）
 
-Git for Windows 默认会把文本文件在检出时转成 CRLF。而 `ghdl` 写的是仓库里的原始字节（LF）。
+Git for Windows 默认会把文本文件在检出时转成 CRLF。而 `plaingh` 写的是仓库里的原始字节（LF）。
 如果 `autocrlf` 是 `true`，刷新索引时会把**所有文本文件**判成"已修改"。
 
 `attach` 会强制设成 `false`，但如果看到"几千个文件 modified"，先查：
@@ -69,8 +69,8 @@ git config --get core.autocrlf   # 应该是 false
 
 ### 2. Windows 非法文件名
 
-仓库里可能有权 Windows 存不下的名字（`*`、`:`、结尾空格）。`ghdl` 会把它们存成全角形式，
-并记录在 `.ghdl/renamed.txt`。
+仓库里可能有权 Windows 存不下的名字（`*`、`:`、结尾空格）。`plaingh` 会把它们存成全角形式，
+并记录在 `.plaingh/renamed.txt`。
 
 `git status` 里这些文件会显示成 `deleted` + `untracked`（因为路径对不上），这是**正常现象**，
 `git add -A` 之后会归一化。`attach` 的摘要里会提示有多少个。

@@ -22,7 +22,7 @@ def run(args, encoding=None, extra_env=None):
         env["PYTHONIOENCODING"] = encoding
     if extra_env:
         env.update(extra_env)
-    return subprocess.run([sys.executable, "-m", "ghdl", *args], cwd=ROOT, env=env,
+    return subprocess.run([sys.executable, "-m", "plaingh", *args], cwd=ROOT, env=env,
                           capture_output=True, timeout=120)
 
 
@@ -30,12 +30,12 @@ class CliSmokeTest(unittest.TestCase):
     def test_version(self):
         result = run(["--version"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn(b"ghdl 1.", result.stdout)
+        self.assertIn(b"plaingh 2.", result.stdout)
 
     def test_no_arguments_prints_quick_start(self):
         result = run([])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn(b"ghdl", result.stdout)
+        self.assertIn(b"plaingh", result.stdout)
 
     def test_help_lists_the_common_flags(self):
         result = run(["get", "--help"])
@@ -65,12 +65,12 @@ class CliSmokeTest(unittest.TestCase):
 
     def test_init_writes_a_loadable_config(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target = os.path.join(tmp, "ghdl.toml")
+            target = os.path.join(tmp, "plaingh.toml")
             result = run(["init", target])
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(os.path.exists(target))
 
-            from ghdl import config
+            from plaingh import config
 
             with open(target, encoding="utf-8") as handle:
                 text = handle.read()
@@ -87,11 +87,11 @@ class OfflineCommandTest(unittest.TestCase):
     def _run(self, args, cwd=None):
         env = dict(os.environ)
         env["PYTHONPATH"] = ROOT
-        return subprocess.run([sys.executable, "-m", "ghdl", *args], cwd=cwd or ROOT,
+        return subprocess.run([sys.executable, "-m", "plaingh", *args], cwd=cwd or ROOT,
                               env=env, capture_output=True, timeout=120)
 
     def test_status_reports_a_prepared_directory(self):
-        from ghdl import state
+        from plaingh import state
 
         with tempfile.TemporaryDirectory() as tmp:
             state.write_run(tmp, {"repo": "o/r", "ref": "main", "updated": "2026-01-01"})
@@ -111,7 +111,7 @@ class OfflineCommandTest(unittest.TestCase):
             self.assertIn("下一步", result.stderr.decode("utf-8", "replace"))
 
     def test_status_json(self):
-        from ghdl import state
+        from plaingh import state
 
         with tempfile.TemporaryDirectory() as tmp:
             state.write_run(tmp, {"repo": "o/r", "ref": "main"})
@@ -126,7 +126,7 @@ class OfflineCommandTest(unittest.TestCase):
             self.assertEqual(data["missing"], 1)
 
     def test_resume_json_reads_run_state(self):
-        from ghdl import state
+        from plaingh import state
 
         with tempfile.TemporaryDirectory() as tmp:
             state.write_run(tmp, {"repo": "o/r", "ref": "main", "threads": 8})
@@ -158,7 +158,7 @@ class OfflineCommandTest(unittest.TestCase):
 
     def test_config_set_and_get(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             result = self._run(["config", "set", "threads", "16", "--file", path])
             self.assertEqual(result.returncode, 0, result.stderr)
             result = self._run(["config", "get", "threads", "--file", path])
@@ -169,7 +169,7 @@ class OfflineCommandTest(unittest.TestCase):
 
     def test_config_rejects_unknown_key(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             result = self._run(["config", "set", "nope", "1", "--file", path])
             self.assertEqual(result.returncode, 2)
 

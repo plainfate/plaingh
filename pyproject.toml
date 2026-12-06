@@ -3,15 +3,15 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ghdl-mirror"
+name = "plaingh"
 dynamic = ["version"]
 description = "Parallel, resumable downloader for GitHub repository trees (built for throttled mirrors)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "LicenseRef-AIDL-1.0"
-# 分发时同时带上许可副本与来源声明（AIDL-1.0 第 4.1 条）
+license = "Apache-2.0"
+# 分发时同时带上许可副本与 NOTICE
 license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "ghdl contributors" }]
+authors = [{ name = "plaingh contributors" }]
 keywords = ["github", "mirror", "downloader", "parallel", "resume", "proxy"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -32,18 +32,18 @@ dependencies = []
 dev = ["ruff>=0.6", "build>=1.0", "twine>=5.0"]
 
 [project.urls]
-Homepage = "https://github.com/plainfate/ghdl"
-Issues = "https://github.com/plainfate/ghdl/issues"
-Changelog = "https://github.com/plainfate/ghdl/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/plainfate/plaingh"
+Issues = "https://github.com/plainfate/plaingh/issues"
+Changelog = "https://github.com/plainfate/plaingh/blob/main/CHANGELOG.md"
 
 [project.scripts]
-ghdl = "ghdl.cli:main"
+plaingh = "plaingh.cli:main"
 
 [tool.setuptools]
-packages = ["ghdl"]
+packages = ["plaingh"]
 
 [tool.setuptools.dynamic]
-version = { attr = "ghdl._version.__version__" }
+version = { attr = "plaingh._version.__version__" }
 
 [tool.ruff]
 line-length = 110

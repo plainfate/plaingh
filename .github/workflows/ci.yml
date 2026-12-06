@@ -30,8 +30,8 @@ jobs:
 
       - name: CLI smoke test (no network)
         run: |
-          python -m ghdl --version
-          python -m ghdl --help-all > /dev/null
+          python -m plaingh --version
+          python -m plaingh --help-all > /dev/null
         shell: bash
 
   smoke:
@@ -47,12 +47,12 @@ jobs:
       # --pin direct avoids depending on any third-party proxy here.
       - name: download a tiny repository
         run: |
-          python -m ghdl get octocat/Hello-World -o "$RUNNER_TEMP/hw" \
+          python -m plaingh get octocat/Hello-World -o "$RUNNER_TEMP/hw" \
             --yes --quiet --no-probe --pin direct --retries 3
           test -f "$RUNNER_TEMP/hw/README"
-          python -m ghdl verify octocat/Hello-World -d "$RUNNER_TEMP/hw" --json
+          python -m plaingh verify octocat/Hello-World -d "$RUNNER_TEMP/hw" --json
       - name: status works without network
-        run: python -m ghdl status -d "$RUNNER_TEMP/hw" --json
+        run: python -m plaingh status -d "$RUNNER_TEMP/hw" --json
 
   lint:
     runs-on: ubuntu-latest
@@ -62,7 +62,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install ruff
-      - run: ruff check ghdl tests
+      - run: ruff check plaingh tests
 
   build:
     runs-on: ubuntu-latest

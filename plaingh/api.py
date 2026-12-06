@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from collections import namedtuple
 
-UA = "ghdl/1.0 (+https://github.com)"
+UA = "plaingh/1.0 (+https://github.com)"
 Entry = namedtuple("Entry", "path size sha")
 
 # Candidate API bases, tried in order. Direct first, then known-working mirrors.

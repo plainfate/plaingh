@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import api, state
+from plaingh import api, state
 
 
 def entry(path, size, sha="0" * 40):
@@ -69,7 +69,7 @@ class ScanTest(unittest.TestCase):
             self.assertEqual(result["bytes_missing"], 6)
 
     def test_sha1_mode_detects_content_change(self):
-        from ghdl.verify import blob_sha1
+        from plaingh.verify import blob_sha1
 
         with tempfile.TemporaryDirectory() as tmp:
             with open(os.path.join(tmp, "a.txt"), "wb") as handle:
@@ -82,8 +82,8 @@ class ScanTest(unittest.TestCase):
 class OrphanTest(unittest.TestCase):
     def test_ignores_state_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, ".ghdl"))
-            with open(os.path.join(tmp, ".ghdl", "run.json"), "w", encoding="utf-8") as handle:
+            os.makedirs(os.path.join(tmp, ".plaingh"))
+            with open(os.path.join(tmp, ".plaingh", "run.json"), "w", encoding="utf-8") as handle:
                 handle.write("{}")
             os.makedirs(os.path.join(tmp, "keep"))
             with open(os.path.join(tmp, "keep", "a.txt"), "w", encoding="utf-8") as handle:
@@ -96,8 +96,8 @@ class OrphanTest(unittest.TestCase):
 class DiskUsageTest(unittest.TestCase):
     def test_skips_state_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, ".ghdl"))
-            with open(os.path.join(tmp, ".ghdl", "big.json"), "wb") as handle:
+            os.makedirs(os.path.join(tmp, ".plaingh"))
+            with open(os.path.join(tmp, ".plaingh", "big.json"), "wb") as handle:
                 handle.write(b"x" * 100)
             with open(os.path.join(tmp, "a.bin"), "wb") as handle:
                 handle.write(b"x" * 10)
@@ -109,8 +109,8 @@ class DiskUsageTest(unittest.TestCase):
 class FailureListTest(unittest.TestCase):
     def test_parses_reasons(self):
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, ".ghdl"))
-            with open(os.path.join(tmp, ".ghdl", "failed.txt"), "w", encoding="utf-8") as handle:
+            os.makedirs(os.path.join(tmp, ".plaingh"))
+            with open(os.path.join(tmp, ".plaingh", "failed.txt"), "w", encoding="utf-8") as handle:
                 handle.write("a.txt\ttimeout\nb.txt\tHTTP 403\n")
             rows = state.read_failures(tmp)
             self.assertEqual(rows, [("a.txt", "timeout"), ("b.txt", "HTTP 403")])

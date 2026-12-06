@@ -1,7 +1,7 @@
 """User-facing text for the command line (Chinese first, English optional).
 
 The project targets Chinese users: Chinese is the default, English is opt-in via
-``--lang en`` or ``GHDL_LANG=en``.  Flag *names* stay English because they are
+``--lang en`` or ``PLAINGH_LANG=en``.  Flag *names* stay English because they are
 part of the command syntax.
 """
 
@@ -46,7 +46,7 @@ STRINGS = {
         # verify
         "verify.subset": "只校验上次下载选择过的 {count} 个文件（--all 校验整个仓库）",
         "verify.summary": "已检查 {checked} 个文件：{ok} 个正常（{bytes}），{bad} 个有问题，用时 {secs:.1f} 秒",
-        "verify.hint": "下一步：重跑 `ghdl get` 只会补坏掉的文件",
+        "verify.hint": "下一步：重跑 `plaingh get` 只会补坏掉的文件",
         # status / resume / sync / clean / repos / config / manifest
         "status.repo": "仓库",
         "status.dest": "目录",
@@ -61,10 +61,10 @@ STRINGS = {
         "lfs.warn": "有 {count} 个文件是 Git LFS 指针（不是真实内容），清单见 {path}",
         "lfs.hint": "下一步：这些文件需要用 `git lfs pull` 或到 GitHub 网页下载",
         "status.none": "这里没有下载记录：{path}",
-        "status.none_hint": "下一步：先运行 `ghdl get owner/repo -o 目录`，或到下载目录里执行",
-        "status.hint_repair": "下一步：`ghdl resume -d 目录` 续传，或 `ghdl sync owner/repo -d 目录`",
-        "resume.none": "找不到可续传的记录（DEST/.ghdl/run.json）",
-        "resume.none_hint": "下一步：用 `ghdl get owner/repo -o 目录` 开始一次下载，之后就能 resume",
+        "status.none_hint": "下一步：先运行 `plaingh get owner/repo -o 目录`，或到下载目录里执行",
+        "status.hint_repair": "下一步：`plaingh resume -d 目录` 续传，或 `plaingh sync owner/repo -d 目录`",
+        "resume.none": "找不到可续传的记录（DEST/.plaingh/run.json）",
+        "resume.none_hint": "下一步：用 `plaingh get owner/repo -o 目录` 开始一次下载，之后就能 resume",
         "resume.bad": "记录里的仓库名无法解析：{info}",
         "resume.start": "续传 {repo} → {dest}",
         "sync.header": "同步 {repo} @ {ref}",
@@ -87,14 +87,14 @@ STRINGS = {
         "repos.col_size": "大小",
         "repos.col_branch": "默认分支",
         "repos.col_updated": "更新于",
-        "repos.hint": "下一步：`ghdl get {owner}/<仓库> -o 目录`",
+        "repos.hint": "下一步：`plaingh get {owner}/<仓库> -o 目录`",
         "repos.none": "{owner} 没有可见的仓库",
         "config.source": "配置文件：{path}",
         "config.none": "未找到（将使用内置默认值）",
         "config.unknown": "未知配置项：{key}",
-        "config.need_value": "缺少值：ghdl config set {key} <值>",
+        "config.need_value": "缺少值：plaingh config set {key} <值>",
         "config.written": "已写入 {key} → {path}",
-        "config.usage": "用法：ghdl config show | get KEY | set KEY VALUE | unset KEY | path",
+        "config.usage": "用法：plaingh config show | get KEY | set KEY VALUE | unset KEY | path",
         "manifest.written": "已写入清单：{count} 个文件，{size} → {path}",
         "manifest.no_old": "这里还没有清单文件（{path}）",
         "manifest.check": "{repo}：新增 {added}，移除 {removed}，变更 {changed}，未变 {unchanged}",
@@ -107,7 +107,7 @@ STRINGS = {
         "doctor.api": "API 端点",
         "doctor.mirrors": "镜像",
         "doctor.skip": "（未指定仓库 —— 跳过 API 与镜像检查）",
-        "doctor.tip": "提示：ghdl doctor owner/repo",
+        "doctor.tip": "提示：plaingh doctor owner/repo",
         "doctor.python": "Python {value}",
         "doctor.git": "git：{value}",
         "doctor.config": "配置：{value}",
@@ -115,14 +115,14 @@ STRINGS = {
         "doctor.disk": "磁盘：{free} 可用（{where}）",
         "doctor.notfound": "未安装",
         "doctor.hint_python": "安装 Python 3.10 或更高版本",
-        "doctor.hint_git": "只有 `ghdl attach` 需要它",
-        "doctor.hint_config": "可选 —— `ghdl init` 会生成模板",
+        "doctor.hint_git": "只有 `plaingh attach` 需要它",
+        "doctor.hint_config": "可选 —— `plaingh init` 会生成模板",
         "doctor.hint_disk": "大仓库需要几十 GiB 空间",
         "doctor.hint_api": "加 --api-mirror 指向可用的端点",
         "doctor.hint_rate": "加 --token 提高匿名 API 限额",
-        "doctor.hint_mirror": "不致命：ghdl 会自动选可用镜像",
+        "doctor.hint_mirror": "不致命：plaingh 会自动选可用镜像",
         "doctor.mirrors_dead": "内置镜像有 {count} 个不可用",
-        "doctor.hint_mirrors": "用 `ghdl mirrors owner/repo --add NAME=URL --save` 补充可用的",
+        "doctor.hint_mirrors": "用 `plaingh mirrors owner/repo --add NAME=URL --save` 补充可用的",
         "doctor.hint_tree": "检查仓库名，或加 --token",
         "doctor.tree_fail": "无法列出文件树：{err}",
         "mirrors.hint2": "用 --mirror NAME=URL 添加自己的镜像（会与内置的一起使用）；用 --mirror-strategy 选择调度方式。",
@@ -134,13 +134,13 @@ STRINGS = {
         "attach.cancelled": "已取消",
         # errors
         "err.api": "连不上 GitHub API：{err}",
-        "err.api_hint": "下一步：运行 `ghdl doctor`；若 API 被墙，加 --api-mirror https://gh-proxy.org/https://api.github.com",
+        "err.api_hint": "下一步：运行 `plaingh doctor`；若 API 被墙，加 --api-mirror https://gh-proxy.org/https://api.github.com",
         "err.mirror": "镜像错误：{err}",
-        "err.mirror_hint": "下一步：`ghdl mirrors` 列出内置镜像名",
+        "err.mirror_hint": "下一步：`plaingh mirrors` 列出内置镜像名",
         "err.config": "配置错误：{err}",
-        "err.config_hint": "下一步：运行 `ghdl init` 重新生成 ghdl.toml",
+        "err.config_hint": "下一步：运行 `plaingh init` 重新生成 plaingh.toml",
         "err.attach": "attach 失败：{err}",
-        "err.attach_hint": "下一步：确认已安装 git，且目录是用 `ghdl get` 下载的",
+        "err.attach_hint": "下一步：确认已安装 git，且目录是用 `plaingh get` 下载的",
         "interrupted": "已中断 —— 重跑同一条命令即可续传",
         "summary": "{done}/{total} 个文件（{skipped} 个已存在，{failed} 个失败），{bytes}/{total_bytes}，用时 {elapsed}（{rate:.2f} MB/s）",
         "usage.header": "镜像                文件        流量",
@@ -154,15 +154,15 @@ STRINGS = {
         "fail": "失败",
         "eta": "剩余",
         # card
-        "card": """ghdl {version} —— 面向限速镜像的 GitHub 仓库并行下载器
+        "card": """plaingh {version} —— 面向限速镜像的 GitHub 仓库并行下载器
 
   三步上手：
 
-    1.  ghdl doctor                       检查网络、镜像和磁盘
-    2.  ghdl get owner/repo               下载到 ./<仓库名>
-    3.  ghdl verify owner/repo -d <目录>   逐文件校验
+    1.  plaingh doctor                       检查网络、镜像和磁盘
+    2.  plaingh get owner/repo               下载到 ./<仓库名>
+    3.  plaingh verify owner/repo -d <目录>   逐文件校验
 
-  其余都是可选项：`ghdl get --help` 看常用参数，`ghdl --help-all` 看全部。
+  其余都是可选项：`plaingh get --help` 看常用参数，`plaingh --help-all` 看全部。
 """,
         # help strings
         "help.repo": "owner/repo、owner/repo@分支，或完整的 github.com 链接",
@@ -181,7 +181,7 @@ STRINGS = {
         "help.log": "把进度追加写入这个文件",
         "help.min_size": "跳过小于该大小的文件（可写 10M、1.5G）",
         "help.max_size": "跳过大于该大小的文件（可写 10M、1.5G）",
-        "help.retry_failed": "只重试 DEST/.ghdl/failed.txt 里记录的文件",
+        "help.retry_failed": "只重试 DEST/.plaingh/failed.txt 里记录的文件",
         "help.no_probe": "跳过镜像探测，直接按配置顺序使用",
         "help.lang": "输出语言（默认中文）",
         "help.mirror": "添加镜像：内置名、NAME=URL 模板（必须含 {path}）或裸模板；可重复",
@@ -230,7 +230,7 @@ STRINGS = {
         "done.retry_hint": "next: rerun the same command to retry them",
         "verify.subset": "checking the {count} files selected by the last download (--all for the whole repository)",
         "verify.summary": "checked {checked} files: {ok} ok ({bytes}), {bad} problems in {secs:.1f}s",
-        "verify.hint": "next: rerun `ghdl get` — only broken files are refetched",
+        "verify.hint": "next: rerun `plaingh get` — only broken files are refetched",
         "status.repo": "repository",
         "status.dest": "directory",
         "status.files": "files",
@@ -244,10 +244,10 @@ STRINGS = {
         "lfs.warn": "{count} file(s) are Git LFS pointers, not real content; see {path}",
         "lfs.hint": "next: fetch those with `git lfs pull`, or download them from the web UI",
         "status.none": "no download recorded here: {path}",
-        "status.none_hint": "next: run `ghdl get owner/repo -o DIR` first, or run this inside the download directory",
-        "status.hint_repair": "next: `ghdl resume -d DIR` to continue, or `ghdl sync owner/repo -d DIR`",
-        "resume.none": "nothing to resume (DEST/.ghdl/run.json not found)",
-        "resume.none_hint": "next: start a download with `ghdl get owner/repo -o DIR` first",
+        "status.none_hint": "next: run `plaingh get owner/repo -o DIR` first, or run this inside the download directory",
+        "status.hint_repair": "next: `plaingh resume -d DIR` to continue, or `plaingh sync owner/repo -d DIR`",
+        "resume.none": "nothing to resume (DEST/.plaingh/run.json not found)",
+        "resume.none_hint": "next: start a download with `plaingh get owner/repo -o DIR` first",
         "resume.bad": "cannot parse the recorded repository: {info}",
         "resume.start": "resuming {repo} → {dest}",
         "sync.header": "syncing {repo} @ {ref}",
@@ -270,14 +270,14 @@ STRINGS = {
         "repos.col_size": "size",
         "repos.col_branch": "branch",
         "repos.col_updated": "updated",
-        "repos.hint": "next: `ghdl get {owner}/<repo> -o DIR`",
+        "repos.hint": "next: `plaingh get {owner}/<repo> -o DIR`",
         "repos.none": "{owner} has no visible repositories",
         "config.source": "config file: {path}",
         "config.none": "none found (built-in defaults apply)",
         "config.unknown": "unknown config key: {key}",
-        "config.need_value": "missing value: ghdl config set {key} <value>",
+        "config.need_value": "missing value: plaingh config set {key} <value>",
         "config.written": "wrote {key} → {path}",
-        "config.usage": "usage: ghdl config show | get KEY | set KEY VALUE | unset KEY | path",
+        "config.usage": "usage: plaingh config show | get KEY | set KEY VALUE | unset KEY | path",
         "manifest.written": "manifest written: {count} files, {size} → {path}",
         "manifest.no_old": "no manifest stored here ({path})",
         "manifest.check": "{repo}: {added} added, {removed} removed, {changed} changed, {unchanged} unchanged",
@@ -289,7 +289,7 @@ STRINGS = {
         "doctor.api": "API endpoints",
         "doctor.mirrors": "mirrors",
         "doctor.skip": "(no repository given — skipping API/mirror checks)",
-        "doctor.tip": "tip: ghdl doctor owner/repo",
+        "doctor.tip": "tip: plaingh doctor owner/repo",
         "doctor.python": "python {value}",
         "doctor.git": "git: {value}",
         "doctor.config": "config: {value}",
@@ -297,14 +297,14 @@ STRINGS = {
         "doctor.disk": "disk: {free} free at {where}",
         "doctor.notfound": "not found",
         "doctor.hint_python": "install Python 3.10 or newer",
-        "doctor.hint_git": "only needed for `ghdl attach`",
-        "doctor.hint_config": "optional — `ghdl init` writes a starter file",
+        "doctor.hint_git": "only needed for `plaingh attach`",
+        "doctor.hint_config": "optional — `plaingh init` writes a starter file",
         "doctor.hint_disk": "large repositories need tens of GiB",
         "doctor.hint_api": "pass --api-mirror with a reachable base",
         "doctor.hint_rate": "pass --token to raise the anonymous API limit",
-        "doctor.hint_mirror": "not fatal: ghdl picks a working mirror automatically",
+        "doctor.hint_mirror": "not fatal: plaingh picks a working mirror automatically",
         "doctor.mirrors_dead": "{count} built-in mirrors are unreachable",
-        "doctor.hint_mirrors": "add working ones with `ghdl mirrors owner/repo --add NAME=URL --save`",
+        "doctor.hint_mirrors": "add working ones with `plaingh mirrors owner/repo --add NAME=URL --save`",
         "doctor.hint_tree": "check the repository name, or pass --token",
         "doctor.tree_fail": "cannot list the tree: {err}",
         "mirrors.hint2": "Add your own with --mirror NAME=URL (it joins the built-ins); choose how they are picked with --mirror-strategy.",
@@ -314,13 +314,13 @@ STRINGS = {
         "attach.continue": "continue? [y/N] ",
         "attach.cancelled": "cancelled",
         "err.api": "cannot reach the GitHub API: {err}",
-        "err.api_hint": "next: run `ghdl doctor`; if the API is blocked, pass --api-mirror https://gh-proxy.org/https://api.github.com",
+        "err.api_hint": "next: run `plaingh doctor`; if the API is blocked, pass --api-mirror https://gh-proxy.org/https://api.github.com",
         "err.mirror": "mirror error: {err}",
-        "err.mirror_hint": "next: `ghdl mirrors` lists the built-in names",
+        "err.mirror_hint": "next: `plaingh mirrors` lists the built-in names",
         "err.config": "config error: {err}",
-        "err.config_hint": "next: run `ghdl init` to write a fresh ghdl.toml",
+        "err.config_hint": "next: run `plaingh init` to write a fresh plaingh.toml",
         "err.attach": "attach failed: {err}",
-        "err.attach_hint": "next: make sure git is installed and the tree came from `ghdl get`",
+        "err.attach_hint": "next: make sure git is installed and the tree came from `plaingh get`",
         "interrupted": "interrupted — rerun the same command to resume",
         "summary": "{done}/{total} files ({skipped} skipped, {failed} failed), {bytes} of {total_bytes} in {elapsed} ({rate:.2f} MB/s)",
         "usage.header": "mirror            files        bytes",
@@ -332,16 +332,16 @@ STRINGS = {
         "queue": "queue",
         "fail": "fail",
         "eta": "ETA",
-        "card": """ghdl {version} — parallel, resumable downloader for GitHub trees
+        "card": """plaingh {version} — parallel, resumable downloader for GitHub trees
 
   Three steps:
 
-    1.  ghdl doctor                      check network, mirrors and disk
-    2.  ghdl get owner/repo              download into ./<repo>
-    3.  ghdl verify owner/repo -d <repo> confirm every file
+    1.  plaingh doctor                      check network, mirrors and disk
+    2.  plaingh get owner/repo              download into ./<repo>
+    3.  plaingh verify owner/repo -d <repo> confirm every file
 
-  Everything else is optional: `ghdl get --help` shows the common flags,
-  `ghdl --help-all` shows every flag.
+  Everything else is optional: `plaingh get --help` shows the common flags,
+  `plaingh --help-all` shows every flag.
 """,
         "help.repo": "owner/repo, owner/repo@ref or a github.com URL",
         "help.ref": "branch/tag/sha (default: default branch)",
@@ -359,7 +359,7 @@ STRINGS = {
         "help.log": "append progress lines to this file",
         "help.min_size": "skip files smaller than N bytes",
         "help.max_size": "skip files larger than N bytes",
-        "help.retry_failed": "only retry the files listed in DEST/.ghdl/failed.txt",
+        "help.retry_failed": "only retry the files listed in DEST/.plaingh/failed.txt",
         "help.no_probe": "skip mirror probing and use the configured order",
         "help.lang": "interface language (default: zh)",
         "help.mirror": "add a mirror: built-in name, NAME=URL_TEMPLATE (must contain {path}) or a bare template; repeatable",

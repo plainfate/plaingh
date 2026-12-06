@@ -23,7 +23,7 @@ from .paths import display_width, http_path
 
 from ._version import __version__
 
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ghdl/" + __version__
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) plaingh/" + __version__
 
 RAW = "https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
 
@@ -44,7 +44,7 @@ PROBE_BYTES = 128 * 1024
 
 STRATEGIES = ("failover", "rotate", "pin")
 
-CONTROL_FILE = ".ghdl-control"
+CONTROL_FILE = ".plaingh-control"
 
 
 class MirrorSpecError(ValueError):

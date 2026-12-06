@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import verify
+from plaingh import verify
 
 
 class BlobShaTest(unittest.TestCase):

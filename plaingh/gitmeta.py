@@ -1,6 +1,6 @@
-"""Attach real git metadata to a tree that ghdl downloaded.
+"""Attach real git metadata to a tree that plaingh downloaded.
 
-ghdl mirrors the *working tree* only: that is what makes it fast, but the result
+plaingh mirrors the *working tree* only: that is what makes it fast, but the result
 cannot be committed to or pushed from.  This module clones just the commit and
 tree objects (``--filter=blob:none --no-checkout``, tens of megabytes instead of
 the full history), drops ``.git`` into the existing tree, and rebuilds the index
@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 
-STATE_DIR = ".ghdl"
+STATE_DIR = ".plaingh"
 
 
 class AttachError(RuntimeError):
@@ -70,7 +70,7 @@ def attach(workdir: str, remote: str, ref: str = "HEAD", force: bool = False,
     if not os.path.isdir(workdir):
         raise AttachError("directory not found: %s" % workdir)
     if not os.listdir(workdir):
-        raise AttachError("%s is empty — download the tree first (ghdl get)" % workdir)
+        raise AttachError("%s is empty — download the tree first (plaingh get)" % workdir)
 
     git_dir = os.path.join(workdir, ".git")
     if os.path.exists(git_dir):
@@ -81,7 +81,7 @@ def attach(workdir: str, remote: str, ref: str = "HEAD", force: bool = False,
     log("cloning metadata only (no file contents)…")
     # Keep the scratch clone on the destination volume: os.rename() across
     # drives degrades to a copy that chokes on git's read-only object files.
-    tmp = tempfile.mkdtemp(prefix="ghdl-meta-", dir=os.path.dirname(workdir) or None)
+    tmp = tempfile.mkdtemp(prefix="plaingh-meta-", dir=os.path.dirname(workdir) or None)
     created = False
     try:
         _run(["git", "clone", "--filter=blob:none", "--no-checkout", "--quiet",

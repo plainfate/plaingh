@@ -1,9 +1,9 @@
-"""Configuration file support (``ghdl.toml``).
+"""Configuration file support (``plaingh.toml``).
 
 Precedence is always: **command line > config file > built-in default**.
 
 The file is deliberately tiny and TOML-based; Python 3.10 users get a small
-fallback parser for the subset this project writes, so ``ghdl`` stays
+fallback parser for the subset this project writes, so ``plaingh`` stays
 dependency-free on every supported interpreter.
 """
 
@@ -20,7 +20,7 @@ try:  # Python >= 3.11
 except ModuleNotFoundError:  # pragma: no cover - exercised on 3.10 only
     _toml = None
 
-FILENAME = "ghdl.toml"
+FILENAME = "plaingh.toml"
 
 DEFAULTS = {
     "mirrors": [],            # extra mirrors, added on top of the built-ins
@@ -78,7 +78,7 @@ def user_config_path() -> Path:
         base = Path.home() / "Library" / "Application Support"
     else:
         base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-    return base / "ghdl" / FILENAME
+    return base / "plaingh" / FILENAME
 
 
 def candidates() -> list[Path]:
@@ -89,7 +89,7 @@ def candidates() -> list[Path]:
 def read_text(path: Path) -> str:
     """Read a config file whatever a Windows editor saved it as.
 
-    ``ghdl`` itself always writes UTF-8 without a BOM, but files touched by
+    ``plaingh`` itself always writes UTF-8 without a BOM, but files touched by
     PowerShell (BOM) or Notepad in ANSI mode (GBK on a Chinese system) would
     otherwise fail to parse with a cryptic TOML error.
     """
@@ -355,7 +355,7 @@ def _quote(value) -> str:
 
 def dump(settings: dict) -> str:
     """Render settings back to TOML (the subset this project uses)."""
-    lines = ["# ghdl configuration - written by `ghdl config`", ""]
+    lines = ["# plaingh configuration - written by `plaingh config`", ""]
     for key, value in settings.items():
         if key not in DEFAULTS:
             continue
@@ -377,7 +377,7 @@ def write_settings(path: str, settings: dict) -> None:
 
 
 def read_raw(path: str | None = None) -> tuple[dict, Path | None]:
-    """Load the config file without validation (used by ``ghdl config``)."""
+    """Load the config file without validation (used by ``plaingh config``)."""
     if path:
         target = Path(path).expanduser()
         if not target.is_file():
@@ -423,7 +423,7 @@ def write_template(path: str) -> Path:
     return target
 
 
-TEMPLATE = """# ghdl configuration — everything here is optional.
+TEMPLATE = """# plaingh configuration — everything here is optional.
 # Precedence: command line > this file > built-in defaults.
 
 # Mirrors to use, in the order you want them tried.  Each entry is either a

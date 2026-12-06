@@ -10,9 +10,9 @@ from functools import partial
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import fetch, mirrors, pool
-from ghdl.api import Entry
-from ghdl.verify import blob_sha1
+from plaingh import fetch, mirrors, pool
+from plaingh.api import Entry
+from plaingh.verify import blob_sha1
 
 
 class ThrottleTest(unittest.TestCase):
@@ -143,7 +143,7 @@ class LfsTest(unittest.TestCase):
             self.assertEqual(downloader.stats.lfs, [])
 
     def test_lfs_list_is_written_and_read(self):
-        from ghdl import state
+        from plaingh import state
 
         with tempfile.TemporaryDirectory() as tmp:
             downloader = self._downloader(tmp)

@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import mirrors
+from plaingh import mirrors
 
 
 def make_set(specs=("a=http://a.example/{path}", "b=http://b.example/{path}"), **kwargs):

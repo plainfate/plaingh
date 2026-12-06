@@ -1,4 +1,4 @@
-# ghdl 保姆级完整教程
+# plaingh 保姆级完整教程
 
 > 这份文档假设你：**没装过 Python、没开过命令行、不知道什么是"镜像"**。
 > 每一步都告诉你"该看到什么"，看到了就往下走。
@@ -6,7 +6,7 @@
 > 全部命令在 **Windows PowerShell** 里演示；macOS / Linux 的差别只有安装那一步，
 > 第 1 节末尾单独说明。
 >
-> 对应版本：**ghdl 1.4.1**
+> 对应版本：**plaingh 1.4.1**
 
 ---
 
@@ -14,7 +14,7 @@
 
 - [0. 这东西是干什么的](#0-这东西是干什么的)
 - [1. 装 Python](#1-装-python)
-- [2. 把 ghdl 放到电脑上](#2-把-ghdl-放到电脑上)
+- [2. 把 plaingh 放到电脑上](#2-把-plaingh-放到电脑上)
 - [3. 装成命令并验证](#3-装成命令并验证)
 - [4. 第一步：体检](#4-第一步体检)
 - [5. 下载第一个仓库（练手）](#5-下载第一个仓库练手)
@@ -51,7 +51,7 @@
 | 用公益反代（gh-proxy 之类） | 能连上，但**每条连接被限速到 0.1 MB/s** |
 | 仓库很大（比如 19 GB） | 单线程要下 50 小时 |
 
-`ghdl` 的办法是：**把一个仓库拆成几千个文件，同时开几十条连接去下**。
+`plaingh` 的办法是：**把一个仓库拆成几千个文件，同时开几十条连接去下**。
 同样的 19 GB，实测 42 分钟下完，而且断了能续、下完能校验。
 
 **它不做的事**（很重要）：
@@ -100,23 +100,23 @@ python3 --version
 
 ---
 
-## 2. 把 ghdl 放到电脑上
+## 2. 把 plaingh 放到电脑上
 
 **方法 A（推荐，电脑上已装 git）**
 
 ```powershell
 cd D:\
-git clone https://github.com/plainfate/ghdl.git
+git clone https://github.com/plainfate/plaingh.git
 ```
 
-✅ 出现 `Cloning into 'ghdl'...` 然后结束，`D:\ghdl` 里有 `README.md`、`ghdl` 文件夹等。
+✅ 出现 `Cloning into 'plaingh'...` 然后结束，`D:\plaingh` 里有 `README.md`、`plaingh` 文件夹等。
 
 **方法 B（没有 git，用浏览器）**
 
-1. 打开 <https://github.com/plainfate/ghdl>
+1. 打开 <https://github.com/plainfate/plaingh>
 2. 绿色按钮 **Code** → **Download ZIP**
-3. 右键压缩包 → **全部解压缩** → 解压到 `D:\`，得到 `D:\ghdl-main`
-4. 把文件夹改名为 `ghdl`
+3. 右键压缩包 → **全部解压缩** → 解压到 `D:\`，得到 `D:\plaingh-main`
+4. 把文件夹改名为 `plaingh`
 
 > 不确定有没有 git？敲 `git --version`。有版本号就用方法 A，报"无法识别"就用方法 B。
 
@@ -125,34 +125,34 @@ git clone https://github.com/plainfate/ghdl.git
 ## 3. 装成命令并验证
 
 ```powershell
-cd D:\ghdl
+cd D:\plaingh
 python -m pip install -e .
 ```
 
-✅ 最后几行是 `Successfully installed ghdl-1.4.0`
+✅ 最后几行是 `Successfully installed plaingh-1.4.0`
 
 **验证**：
 
 ```powershell
-ghdl --version
+plaingh --version
 ```
 
-✅ `ghdl 1.4.0`
+✅ `plaingh 1.4.0`
 
-❌ `ghdl : 无法将"ghdl"项识别为...` → 两种办法：
-- 用 `python -m ghdl` 代替所有 `ghdl`（完全等价）
+❌ `plaingh : 无法将"plaingh"项识别为...` → 两种办法：
+- 用 `python -m plaingh` 代替所有 `plaingh`（完全等价）
 - 或把 Python 的 Scripts 目录加进 PATH（`python -m site --user-base` 能看到位置）
 
-**顺便看看它会什么**：直接敲 `ghdl`（不带任何参数）：
+**顺便看看它会什么**：直接敲 `plaingh`（不带任何参数）：
 
 ```
-ghdl 1.4.0 —— 面向限速镜像的 GitHub 仓库并行下载器
+plaingh 1.4.0 —— 面向限速镜像的 GitHub 仓库并行下载器
 
   三步上手：
 
-    1.  ghdl doctor                       检查网络、镜像和磁盘
-    2.  ghdl get owner/repo               下载到 ./<仓库名>
-    3.  ghdl verify owner/repo -d <目录>   逐文件校验
+    1.  plaingh doctor                       检查网络、镜像和磁盘
+    2.  plaingh get owner/repo               下载到 ./<仓库名>
+    3.  plaingh verify owner/repo -d <目录>   逐文件校验
 ```
 
 ---
@@ -160,7 +160,7 @@ ghdl 1.4.0 —— 面向限速镜像的 GitHub 仓库并行下载器
 ## 4. 第一步：体检
 
 ```powershell
-ghdl doctor
+plaingh doctor
 ```
 
 输出（不指定仓库时只查本地）：
@@ -169,11 +169,11 @@ ghdl doctor
 正常   Python 3.14.6
 正常   git：D:\git\Git\cmd\git.EXE
 注意   配置：未找到（可选）
-     下一步：可选 —— `ghdl init` 会生成模板
-正常   磁盘：470.6 GiB 可用（D:\pdf\ghdl）
+     下一步：可选 —— `plaingh init` 会生成模板
+正常   磁盘：470.6 GiB 可用（D:\pdf\plaingh）
 
 （未指定仓库 —— 跳过 API 与镜像检查）
-     提示：ghdl doctor owner/repo
+     提示：plaingh doctor owner/repo
 
 0 个问题
 ```
@@ -191,7 +191,7 @@ ghdl doctor
 想连网络一起检查（会多花 10 秒左右）：
 
 ```powershell
-ghdl doctor plainfate/Prolet
+plaingh doctor plainfate/Prolet
 ```
 
 它会额外检查 3 个 API 端点和 5 个镜像，每个都给出实测速度。
@@ -204,7 +204,7 @@ ghdl doctor plainfate/Prolet
 
 ```powershell
 cd D:\
-ghdl get octocat/Hello-World -o D:\test-hw -y
+plaingh get octocat/Hello-World -o D:\test-hw -y
 ```
 
 ✅ 完整输出：
@@ -247,7 +247,7 @@ gh-proxy.org           1         0.0 MiB
 现在来真的。这个仓库有 8378 个文件、19.55 GB：
 
 ```powershell
-ghdl get plainfate/Prolet -o D:\Prolet
+plaingh get plainfate/Prolet -o D:\Prolet
 ```
 
 它会先给你看计划：
@@ -300,7 +300,7 @@ ghdl get plainfate/Prolet -o D:\Prolet
 **再开一个 PowerShell 窗口**（不要关掉正在下载的那个），然后往"控制文件"里写一行：
 
 ```powershell
-Set-Content D:\Prolet\.ghdl\control "threads 32"
+Set-Content D:\Prolet\.plaingh\control "threads 32"
 ```
 
 **2 秒内生效**，下载窗口的 `并发` 会变成 32。
@@ -332,13 +332,13 @@ Set-Content D:\Prolet\.ghdl\control "threads 32"
 ```powershell
 # ① 最省事：在原目录里直接 resume（参数都记着）
 cd D:\Prolet
-ghdl resume
+plaingh resume
 
 # ② 或者指定目录
-ghdl resume -d D:\Prolet
+plaingh resume -d D:\Prolet
 
 # ③ 或者把原来的命令再敲一遍（效果一样）
-ghdl get plainfate/Prolet -o D:\Prolet
+plaingh get plainfate/Prolet -o D:\Prolet
 ```
 
 三种都会自动跳过已下完的文件，最后一行会显示：
@@ -355,7 +355,7 @@ ghdl get plainfate/Prolet -o D:\Prolet
 
 ```powershell
 cd D:\Prolet
-ghdl status
+plaingh status
 ```
 
 ```
@@ -369,14 +369,14 @@ ghdl status
 ```
 
 **这个命令不联网**，所以秒回，网络不好时也能用。
-想给脚本用：`ghdl status --json`。
+想给脚本用：`plaingh status --json`。
 
 ---
 
 ## 11. 检查文件对不对
 
 ```powershell
-ghdl verify plainfate/Prolet -d D:\Prolet
+plaingh verify plainfate/Prolet -d D:\Prolet
 ```
 
 ✅ 好的样子：
@@ -388,11 +388,11 @@ ghdl verify plainfate/Prolet -d D:\Prolet
 想更严格（把每个文件内容都算一遍哈希，慢一些但更可信）：
 
 ```powershell
-ghdl verify plainfate/Prolet -d D:\Prolet --check sha1
+plaingh verify plainfate/Prolet -d D:\Prolet --check sha1
 ```
 
 **只校验你下过的部分**：如果你当初是用 `--include` 下了一部分，
-`verify` 默认只比对那批文件（记录在 `D:\Prolet\.ghdl\selected.txt`），
+`verify` 默认只比对那批文件（记录在 `D:\Prolet\.plaingh\selected.txt`），
 不会报"几千个文件缺失"。要看整个仓库加 `--all`。
 
 有问题时会逐条列出：
@@ -401,7 +401,7 @@ ghdl verify plainfate/Prolet -d D:\Prolet --check sha1
   缺失        D 政治经济学/1-50.docx (87.6 KiB)
 ```
 
-**修法**：`ghdl resume` 或重跑一次 `get`，只会补坏掉的那几个。
+**修法**：`plaingh resume` 或重跑一次 `get`，只会补坏掉的那几个。
 
 ---
 
@@ -410,7 +410,7 @@ ghdl verify plainfate/Prolet -d D:\Prolet --check sha1
 仓库会更新。你不需要重新下一次 19 GB，用 `sync`：
 
 ```powershell
-ghdl sync plainfate/Prolet -d D:\Prolet -n     # 先看要下什么
+plaingh sync plainfate/Prolet -d D:\Prolet -n     # 先看要下什么
 ```
 
 ```
@@ -425,7 +425,7 @@ ghdl sync plainfate/Prolet -d D:\Prolet -n     # 先看要下什么
 确认没问题就去掉 `-n` 真跑：
 
 ```powershell
-ghdl sync plainfate/Prolet -d D:\Prolet
+plaingh sync plainfate/Prolet -d D:\Prolet
 ```
 
 | 参数 | 作用 |
@@ -442,17 +442,17 @@ ghdl sync plainfate/Prolet -d D:\Prolet
 清单是一份 JSON，记录每个文件的**路径、大小、sha1**，可以用来核对和审计：
 
 ```powershell
-ghdl manifest plainfate/Prolet -d D:\Prolet
+plaingh manifest plainfate/Prolet -d D:\Prolet
 ```
 
 ```
-已写入清单：8378 个文件，19.5 GiB → D:\Prolet\.ghdl\manifest.json
+已写入清单：8378 个文件，19.5 GiB → D:\Prolet\.plaingh\manifest.json
 ```
 
 **比对变化**（仓库更新后想知道动了哪些文件）：
 
 ```powershell
-ghdl manifest plainfate/Prolet -d D:\Prolet --check
+plaingh manifest plainfate/Prolet -d D:\Prolet --check
 ```
 
 ```
@@ -468,7 +468,7 @@ plainfate/Prolet：新增 3，移除 1，变更 12，未变 8362
 下载中断会留下 `*.part` 临时文件；状态文件也可能过期：
 
 ```powershell
-ghdl clean -d D:\Prolet
+plaingh clean -d D:\Prolet
 ```
 
 ```
@@ -479,7 +479,7 @@ ghdl clean -d D:\Prolet
 
 | 参数 | 作用 |
 |---|---|
-| `--state` | 连 `.ghdl/run.json`、清单、失败记录一起清（下次就没法 `resume` 了） |
+| `--state` | 连 `.plaingh/run.json`、清单、失败记录一起清（下次就没法 `resume` 了） |
 | `--cache` | 顺便清目录树缓存 |
 | `-y` | 不确认直接删 |
 | `--json` | 机器可读 |
@@ -490,10 +490,10 @@ ghdl clean -d D:\Prolet
 
 ### 是什么
 
-"镜像"在这里指**帮你访问 GitHub 的中转站**（公益反代）。`ghdl` 内置了 5 个：
+"镜像"在这里指**帮你访问 GitHub 的中转站**（公益反代）。`plaingh` 内置了 5 个：
 
 ```powershell
-ghdl mirrors
+plaingh mirrors
 ```
 
 ```
@@ -508,7 +508,7 @@ jsdelivr         https://cdn.jsdelivr.net/gh/{owner}/{repo}@{ref}/{path}
 ### 测一下哪个快
 
 ```powershell
-ghdl mirrors plainfate/Prolet
+plaingh mirrors plainfate/Prolet
 ```
 
 ```
@@ -521,7 +521,7 @@ direct             不可用           0.0 KB/s  分块=False
 jsdelivr           不可用           0.0 KB/s  分块=False HTTP 403
 ```
 
-`不可用` 不用管——`ghdl` 会自动跳过它。
+`不可用` 不用管——`plaingh` 会自动跳过它。
 
 ### 加自己的镜像
 
@@ -530,24 +530,24 @@ jsdelivr           不可用           0.0 KB/s  分块=False HTTP 403
 **最省事：测完顺手存下来**
 
 ```powershell
-ghdl mirrors owner/repo --add "mine=https://你的站点/{owner}/{repo}/{ref}/{path}" --save
+plaingh mirrors owner/repo --add "mine=https://你的站点/{owner}/{repo}/{ref}/{path}" --save
 ```
 
 ```
 mine               正常            47.7 KB/s  分块=True
-已写入 mine=https://... → D:\ghdl.toml
+已写入 mine=https://... → D:\plaingh.toml
 ```
 
 **只对这一次生效**
 
 ```powershell
-ghdl get owner/repo --mirror "mine=https://你的站点/{path}"
+plaingh get owner/repo --mirror "mine=https://你的站点/{path}"
 ```
 
 > `--mirror` 是**追加**：内置的 5 个镜像照样参与调度。
 > 只想用自己指定的，加 `--no-default-mirrors`。
 
-**永久写进配置文件**（`ghdl init` 生成的那个 `ghdl.toml`）
+**永久写进配置文件**（`plaingh init` 生成的那个 `plaingh.toml`）
 
 ```toml
 mirrors = [
@@ -573,9 +573,9 @@ mirrors = [
 
 | 参数 | 作用 |
 |---|---|
-| `--add NAME=URL` | 在 `ghdl mirrors` 上**追加**一个镜像来测速（内置的仍在） |
+| `--add NAME=URL` | 在 `plaingh mirrors` 上**追加**一个镜像来测速（内置的仍在） |
 | `--save` | 把 `--add` 的镜像写进配置文件 |
-| `--mirror NAME=URL` | 给 `ghdl get` 用：添加镜像，可重复，与内置一起用 |
+| `--mirror NAME=URL` | 给 `plaingh get` 用：添加镜像，可重复，与内置一起用 |
 | `--no-default-mirrors` | 只用 `--mirror` 指定的，不用内置的 |
 | `--pin NAME` | 只用这个（等价于 `--mirror-strategy pin`） |
 | `--mirror-strategy` | `failover`（谁快用谁，默认）/ `rotate`（轮流）/ `pin` |
@@ -589,10 +589,10 @@ mirrors = [
 
 ```powershell
 cd D:\
-ghdl init
+plaingh init
 ```
 
-生成 `D:\ghdl.toml`，内容大致是：
+生成 `D:\plaingh.toml`，内容大致是：
 
 ```toml
 mirrors = ["gh-proxy.org", "gh-proxy.com"]
@@ -603,21 +603,21 @@ order = "size-asc"
 name_policy = "fullwidth"
 ```
 
-之后在这个目录里跑 `ghdl get owner/repo` 就自动用这些设置。
+之后在这个目录里跑 `plaingh get owner/repo` 就自动用这些设置。
 **优先级：命令行 > 配置文件 > 内置默认**。
 
 也可以直接用命令改：
 
 ```powershell
-ghdl config show                  # 看当前生效的设置（含来源）
-ghdl config get threads           # 读一个键
-ghdl config set threads 32        # 改一个键
-ghdl config unset threads         # 删掉，回到默认
-ghdl config path                  # 配置文件在哪
+plaingh config show                  # 看当前生效的设置（含来源）
+plaingh config get threads           # 读一个键
+plaingh config set threads 32        # 改一个键
+plaingh config unset threads         # 删掉，回到默认
+plaingh config path                  # 配置文件在哪
 ```
 
 > 没有指定文件时，`config set` 会写到用户目录：
-> Windows 是 `%APPDATA%\ghdl\ghdl.toml`，macOS/Linux 是 `~/.config/ghdl/ghdl.toml`。
+> Windows 是 `%APPDATA%\plaingh\plaingh.toml`，macOS/Linux 是 `~/.config/plaingh/plaingh.toml`。
 > 想写到别处用 `--file D:\my.toml`。
 
 ---
@@ -627,14 +627,14 @@ ghdl config path                  # 配置文件在哪
 ### 看某个人都有什么仓库（含大小，避免误下 26 GB）
 
 ```powershell
-ghdl repos plainfate --limit 5
+plaingh repos plainfate --limit 5
 ```
 
 ```
 plainfate 有 5 个仓库：
 仓库           大小       默认分支  更新于
 -------------  ---------  --------  ----------
-ghdl           157.0 KiB  main      2026-12-05
+plaingh           157.0 KiB  main      2026-12-05
 Prolet         26.7 GiB   master    2026-11-14
 ...
 ```
@@ -642,7 +642,7 @@ Prolet         26.7 GiB   master    2026-11-14
 ### 只看目录，不下载
 
 ```powershell
-ghdl list plainfate/Prolet --include "*.pdf"
+plaingh list plainfate/Prolet --include "*.pdf"
 ```
 
 ```
@@ -654,7 +654,7 @@ ghdl list plainfate/Prolet --include "*.pdf"
 ### 只看下载计划，不真下
 
 ```powershell
-ghdl get plainfate/Prolet -o D:\Prolet -n
+plaingh get plainfate/Prolet -o D:\Prolet -n
 ```
 
 `-n` 会把要下的文件逐条列出来，然后退出。
@@ -663,10 +663,10 @@ ghdl get plainfate/Prolet -o D:\Prolet -n
 
 ## 18. 想改完推回 GitHub
 
-`ghdl` 默认只下文件、没有 `.git`（所以快）。想 `commit` / `push`，补一层元数据：
+`plaingh` 默认只下文件、没有 `.git`（所以快）。想 `commit` / `push`，补一层元数据：
 
 ```powershell
-ghdl attach plainfate/Prolet -d D:\Prolet `
+plaingh attach plainfate/Prolet -d D:\Prolet `
   --remote https://gh-proxy.org/https://github.com/plainfate/Prolet.git
 ```
 
@@ -731,14 +731,14 @@ git push -u origin my-edits
 
 | 命令 | 常用参数 |
 |---|---|
-| `ghdl status` | `-d DIR`、`--json` |
-| `ghdl resume` | `-d DIR`、`--json`、`-n` |
-| `ghdl sync` | `-d DIR`、`-n`、`--check sha1`、`--delete` |
-| `ghdl verify` | `-d DIR`、`--check sha1`、`--all`、`-j`、`--json` |
-| `ghdl manifest` | `-d DIR`、`--check`、`-o FILE`、`--json` |
-| `ghdl clean` | `-d DIR`、`--state`、`--cache`、`-y` |
-| `ghdl repos` | `--limit`、`--sort`、`--json` |
-| `ghdl config` | `show`/`get`/`set`/`unset`/`path`、`--file` |
+| `plaingh status` | `-d DIR`、`--json` |
+| `plaingh resume` | `-d DIR`、`--json`、`-n` |
+| `plaingh sync` | `-d DIR`、`-n`、`--check sha1`、`--delete` |
+| `plaingh verify` | `-d DIR`、`--check sha1`、`--all`、`-j`、`--json` |
+| `plaingh manifest` | `-d DIR`、`--check`、`-o FILE`、`--json` |
+| `plaingh clean` | `-d DIR`、`--state`、`--cache`、`-y` |
+| `plaingh repos` | `--limit`、`--sort`、`--json` |
+| `plaingh config` | `show`/`get`/`set`/`unset`/`path`、`--file` |
 | 所有命令 | `--lang en` 切英文、`--help` 看帮助、`--version` 看版本 |
 
 ---
@@ -748,19 +748,19 @@ git push -u origin my-edits
 | 屏幕上看到 | 什么意思 | 怎么办 |
 |---|---|---|
 | `python : 无法将"python"项识别为...` | 没装 Python 或没勾 PATH | 重装，勾 `Add python.exe to PATH`，**重开**窗口 |
-| `ghdl : 无法将"ghdl"项识别为...` | 没装成命令 | 用 `python -m ghdl ...`，或把 Scripts 目录加进 PATH |
-| `No module named ghdl` | 没在项目目录，也没安装 | `cd D:\ghdl`，或重新 `pip install -e .` |
-| `ImportError: cannot import name '__version__'` | 在仓库**上一级**运行，Python 把仓库目录当成了包 | 升级到 1.2.1+，或 `cd ghdl` 再运行 |
+| `plaingh : 无法将"plaingh"项识别为...` | 没装成命令 | 用 `python -m plaingh ...`，或把 Scripts 目录加进 PATH |
+| `No module named plaingh` | 没在项目目录，也没安装 | `cd D:\plaingh`，或重新 `pip install -e .` |
+| `ImportError: cannot import name '__version__'` | 在仓库**上一级**运行，Python 把仓库目录当成了包 | 升级到 1.2.1+，或 `cd plaingh` 再运行 |
 | `找不到路径` | `cd` 写错了 | `dir` 看看真实名字；路径有空格要加引号 |
 | `连不上 GitHub API` | 网络/反代不通 | 加 `--api-mirror https://gh-proxy.org/https://api.github.com` |
 | `pass --token` / `rate limit` | 匿名调用额度用完了（60 次/小时） | 等一小时，或用 `-T ghp_xxx` |
 | `没有任何镜像通过探测` | 所有镜像都不通 | 换网络（手机热点），或用 `--mirror` 指定自己的 |
 | `指定的镜像 ... 不可用` | `--pin` 的那个探测失败 | 去掉 `--pin` |
 | `空间不足：需要 X，目标盘只剩 Y` | 磁盘放不下 | 换 `-o` 到别的盘，或 `--include` / `--max-size` 缩小范围 |
-| `N 个文件失败` | 个别文件超时/被拦 | 看 `DEST\.ghdl\failed.txt`，然后 `ghdl get ... --retry-failed` |
-| `status` 说"这里没有下载记录" | 目录不是 ghdl 下的 | 确认 `-d` 指向下载目录，或先 `get` 一次 |
+| `N 个文件失败` | 个别文件超时/被拦 | 看 `DEST\.plaingh\failed.txt`，然后 `plaingh get ... --retry-failed` |
+| `status` 说"这里没有下载记录" | 目录不是 plaingh 下的 | 确认 `-d` 指向下载目录，或先 `get` 一次 |
 | `resume` 说"找不到可续传的记录" | 没跑过 `get`，或清过状态 | 用 `get` 重新开始一次 |
-| 文件名和仓库里不一样（`＊`、`？`） | Windows 不允许这些字符 | 正常现象，对照 `DEST\.ghdl\renamed.txt` |
+| 文件名和仓库里不一样（`＊`、`？`） | Windows 不允许这些字符 | 正常现象，对照 `DEST\.plaingh\renamed.txt` |
 | 中文显示成乱码 | 终端编码不是 UTF-8 | 先敲 `chcp 65001` |
 | 速度只有 1 MB/s | 可能开了两个窗口同时下 | 只留一个；或 `threads 32` 调并发 |
 | `attach` 报 `already has .git` | 目录里已有 `.git` | 加 `--force` |
@@ -789,33 +789,33 @@ git push -u origin my-edits
 
 ```powershell
 # 早上：看看这人有啥、多大
-ghdl repos someuser --limit 20
+plaingh repos someuser --limit 20
 
 # 体检，确认网络和镜像都行
-ghdl doctor someuser/bigrepo
+plaingh doctor someuser/bigrepo
 
 # 开始下（后台跑着，干别的去）
-ghdl get someuser/bigrepo -o D:\bigrepo -y -l D:\bigrepo.log
+plaingh get someuser/bigrepo -o D:\bigrepo -y -l D:\bigrepo.log
 
 # 中午：看一眼进度（不联网，秒回）
-ghdl status -d D:\bigrepo
+plaingh status -d D:\bigrepo
 
 # 觉得慢，调并发
-Set-Content D:\bigrepo\.ghdl\control "threads 48"
+Set-Content D:\bigrepo\.plaingh\control "threads 48"
 
 # 下午：下完了，校验一遍
-ghdl verify someuser/bigrepo -d D:\bigrepo --check sha1
+plaingh verify someuser/bigrepo -d D:\bigrepo --check sha1
 
 # 一周后：仓库更新了，增量同步
-ghdl sync someuser/bigrepo -d D:\bigrepo -n     # 先看
-ghdl sync someuser/bigrepo -d D:\bigrepo        # 再下
+plaingh sync someuser/bigrepo -d D:\bigrepo -n     # 先看
+plaingh sync someuser/bigrepo -d D:\bigrepo        # 再下
 
 # 想改东西并推回去
-ghdl attach someuser/bigrepo -d D:\bigrepo
+plaingh attach someuser/bigrepo -d D:\bigrepo
 cd D:\bigrepo; git status
 
 # 清理临时文件
-ghdl clean -d D:\bigrepo
+plaingh clean -d D:\bigrepo
 ```
 
 ---
@@ -825,17 +825,17 @@ ghdl clean -d D:\bigrepo
 照着走完，这些都应该成立：
 
 - [ ] `python --version` 有版本号
-- [ ] `ghdl --version` 显示 `ghdl 1.4.1`
-- [ ] `ghdl doctor` 最后是 `0 个问题`
-- [ ] `ghdl repos plainfate --limit 5` 能列出仓库和大小
+- [ ] `plaingh --version` 显示 `plaingh 1.4.1`
+- [ ] `plaingh doctor` 最后是 `0 个问题`
+- [ ] `plaingh repos plainfate --limit 5` 能列出仓库和大小
 - [ ] 小仓库下载成功，`D:\test-hw\README` 存在
-- [ ] `ghdl status -d D:\test-hw` 显示"已下 1，缺失 0"
-- [ ] 大仓库能看到逐行进度，`Ctrl+C` 后 `ghdl resume` 能接着下
-- [ ] `ghdl verify ... -d ...` 显示 0 个有问题
-- [ ] `ghdl manifest ... -d ...` 生成清单，`--check` 显示 0 变化
-- [ ] `ghdl sync ... -n` 在已同步的情况下显示"新增 0，变更 0"
-- [ ] `ghdl clean -d ...` 能清掉 `.part`
-- [ ] `ghdl config show` 能看到当前设置
-- [ ] `ghdl attach` 后 `git status` 干净、`git log` 有历史
+- [ ] `plaingh status -d D:\test-hw` 显示"已下 1，缺失 0"
+- [ ] 大仓库能看到逐行进度，`Ctrl+C` 后 `plaingh resume` 能接着下
+- [ ] `plaingh verify ... -d ...` 显示 0 个有问题
+- [ ] `plaingh manifest ... -d ...` 生成清单，`--check` 显示 0 变化
+- [ ] `plaingh sync ... -n` 在已同步的情况下显示"新增 0，变更 0"
+- [ ] `plaingh clean -d ...` 能清掉 `.part`
+- [ ] `plaingh config show` 能看到当前设置
+- [ ] `plaingh attach` 后 `git status` 干净、`git log` 有历史
 
 任何一步不对，把**命令和屏幕上的红字**贴出来，就能定位。

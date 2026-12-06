@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import config
+from plaingh import config
 
 
 class ValidateTest(unittest.TestCase):
@@ -90,7 +90,7 @@ chunk_size = 8388608
 class FileTest(unittest.TestCase):
     def test_roundtrip_template(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = config.write_template(os.path.join(tmp, "ghdl.toml"))
+            path = config.write_template(os.path.join(tmp, "plaingh.toml"))
             settings, source = config.load(str(path))
             self.assertEqual(str(source), str(path))
             self.assertEqual(settings["mirror_strategy"], "failover")
@@ -119,7 +119,7 @@ class BomTest(unittest.TestCase):
 
     def test_load_reads_a_file_written_by_powershell(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             with open(path, "wb") as handle:
                 handle.write(b"\xef\xbb\xbf" + b'mirrors = ["gh-proxy.org"]\nthreads = 8\n')
             settings, source = config.load(path)
@@ -137,7 +137,7 @@ class DumpTest(unittest.TestCase):
     def test_roundtrip_with_awkward_values(self):
         values = ['a"b', "c\\d", "中文/镜像", "x={path}", "tab\there"]
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             settings = config.validate({"mirrors": values, "threads": 8,
                                         "timeout": 12.5, "disable_defaults": True})
             config.write_settings(path, settings)
@@ -151,7 +151,7 @@ class DumpTest(unittest.TestCase):
         """Python 3.10 has no tomllib, so the mini parser must read what we write."""
         values = ['a"b', "c\\d", "中文/镜像", "x={path}"]
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             config.write_settings(path, config.validate({"mirrors": values}))
             with open(path, encoding="utf-8") as handle:
                 data = config._mini_toml(handle.read())
@@ -159,7 +159,7 @@ class DumpTest(unittest.TestCase):
 
     def test_written_file_has_no_bom(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             config.write_settings(path, config.validate({}))
             with open(path, "rb") as handle:
                 self.assertNotEqual(handle.read(3), b"\xef\xbb\xbf")
@@ -168,7 +168,7 @@ class DumpTest(unittest.TestCase):
 class AddMirrorSpecTest(unittest.TestCase):
     def test_creates_and_appends(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             target, mirrors = config.add_mirror_spec("mine=https://x/{path}", path)
             self.assertTrue(os.path.exists(str(target)))
             self.assertEqual(mirrors, ["mine=https://x/{path}"])
@@ -177,14 +177,14 @@ class AddMirrorSpecTest(unittest.TestCase):
 
     def test_does_not_duplicate(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             config.add_mirror_spec("mine=https://x/{path}", path)
             _, mirrors = config.add_mirror_spec("mine=https://x/{path}", path)
             self.assertEqual(mirrors, ["mine=https://x/{path}"])
 
     def test_rejects_bad_spec(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             with self.assertRaises(config.ConfigError):
                 config.add_mirror_spec("broken=https://x/no-placeholder", path)
 
@@ -200,7 +200,7 @@ class ApplyTest(unittest.TestCase):
 
     def test_config_fills_unset_options(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write('mirrors = ["mine=https://x/{path}"]\nthreads = 9\nverify = "sha1"\n')
             args = self._args(config=path)
@@ -212,7 +212,7 @@ class ApplyTest(unittest.TestCase):
 
     def test_cli_wins_over_config(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write("threads = 9\n")
             args = self._args(config=path, threads=3)
@@ -221,7 +221,7 @@ class ApplyTest(unittest.TestCase):
 
     def test_no_config_ignores_file(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "ghdl.toml")
+            path = os.path.join(tmp, "plaingh.toml")
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write("threads = 9\n")
             args = self._args(config=path, no_config=True)

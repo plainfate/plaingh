@@ -8,11 +8,11 @@
 
 | 现象 | 原因 | 解决 |
 |---|---|---|
-| `'ghdl' 不是内部或外部命令` | 没装成命令 | `cd` 到项目目录用 `python -m ghdl`，或 `pip install -e .` |
-| `No module named ghdl` | 不在项目目录，也没装 | `cd D:\pdf\ghdl`，或 `pip install -e D:\pdf\ghdl` |
-| `ImportError: cannot import name '__version__' from 'ghdl' (unknown location)` | 仓库文件夹叫 `ghdl`，而你在它的**上一级**运行，Python 把仓库根目录当成了包 | ① 升级到 1.2.1+（已修）；② 或 `cd ghdl` 再运行 |
+| `'plaingh' 不是内部或外部命令` | 没装成命令 | `cd` 到项目目录用 `python -m plaingh`，或 `pip install -e .` |
+| `No module named plaingh` | 不在项目目录，也没装 | `cd D:\pdf\plaingh`，或 `pip install -e D:\pdf\plaingh` |
+| `ImportError: cannot import name '__version__' from 'plaingh' (unknown location)` | 仓库文件夹叫 `plaingh`，而你在它的**上一级**运行，Python 把仓库根目录当成了包 | ① 升级到 1.2.1+（已修）；② 或 `cd plaingh` 再运行 |
 | `SyntaxError` / `python 3.9` | 版本太老 | 需要 Python ≥ 3.10 |
-| `ghdl: command not found`（Linux） | `pip install --user` 后 PATH 没有 | 用 `python -m ghdl`，或把 `~/.local/bin` 加进 PATH |
+| `plaingh: command not found`（Linux） | `pip install --user` 后 PATH 没有 | 用 `python -m plaingh`，或把 `~/.local/bin` 加进 PATH |
 
 ---
 
@@ -41,9 +41,9 @@
 
 | 提示 | 原因 | 解决 |
 |---|---|---|
-| `没有任何镜像通过探测` | 网络全断，或全被墙 | `ghdl doctor owner/repo` 看每个镜像；或用 `--mirror` 指定自己的 |
+| `没有任何镜像通过探测` | 网络全断，或全被墙 | `plaingh doctor owner/repo` 看每个镜像；或用 `--mirror` 指定自己的 |
 | `指定的镜像 ... 不可用` | `--pin` 的那个探测失败 | 去掉 `--pin`，或换一个 |
-| 某个镜像一直 `dead` | 该反代挂了/封了这个仓库 | 不用管，`ghdl` 会自动选别的 |
+| 某个镜像一直 `dead` | 该反代挂了/封了这个仓库 | 不用管，`plaingh` 会自动选别的 |
 | 速度只有几十 KB/s | 挑到了慢镜像 | 界面里按 `s` 换一个，或 `--pin` 你测出来最快的 |
 
 ---
@@ -64,12 +64,12 @@
 
 | 现象 | 原因 | 解决 |
 |---|---|---|
-| `N 个文件失败` | 镜像超时、文件被拦、文件名非法 | 看 `DEST/.ghdl/failed.txt`，再 `--retry-failed` |
-| 文件名和仓库不一样 | Windows 不允许 `*`、`:`、结尾空格 | 对照 `DEST/.ghdl/renamed.txt`，这是预期行为 |
-| `verify` 报 `size` | 文件下到一半 | 重跑 `ghdl get`，会补 |
+| `N 个文件失败` | 镜像超时、文件被拦、文件名非法 | 看 `DEST/.plaingh/failed.txt`，再 `--retry-failed` |
+| 文件名和仓库不一样 | Windows 不允许 `*`、`:`、结尾空格 | 对照 `DEST/.plaingh/renamed.txt`，这是预期行为 |
+| `verify` 报 `size` | 文件下到一半 | 重跑 `plaingh get`，会补 |
 | `verify` 报 `sha` | 内容被改过或镜像返回了错误页 | 删掉该文件后重跑 |
 | 数量对不上 | 仓库在你下载期间更新了 | 重跑即可；或用 `--ref <commit>` 锁定版本 |
-| 提示"有 N 个文件是 Git LFS 指针" | 仓库用 LFS 存大文件，raw 地址只能拿到指针 | 清单在 `DEST/.ghdl/lfs.txt`；这些文件需要 `git lfs pull` 或从网页下载 |
+| 提示"有 N 个文件是 Git LFS 指针" | 仓库用 LFS 存大文件，raw 地址只能拿到指针 | 清单在 `DEST/.plaingh/lfs.txt`；这些文件需要 `git lfs pull` 或从网页下载 |
 
 ---
 
@@ -94,9 +94,9 @@
 ## 报 bug 时请附上这些
 
 ```powershell
-python -m ghdl --version
-python -m ghdl doctor owner/repo      # 注意：会显示你的路径，介意就删掉
-Get-Content DEST\.ghdl\failed.txt -TotalCount 5
+python -m plaingh --version
+python -m plaingh doctor owner/repo      # 注意：会显示你的路径，介意就删掉
+Get-Content DEST\.plaingh\failed.txt -TotalCount 5
 ```
 
 再加上：

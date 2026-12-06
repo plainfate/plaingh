@@ -1,11 +1,11 @@
 """Persisted run state, manifests and local-tree scanning.
 
-Everything lives under ``DEST/.ghdl/`` so the mirrored tree itself stays clean:
+Everything lives under ``DEST/.plaingh/`` so the mirrored tree itself stays clean:
 
-``run.json``       what the last download asked for (used by ``ghdl resume``)
-``selected.txt``   the paths that were requested (used by ``ghdl verify``)
+``run.json``       what the last download asked for (used by ``plaingh resume``)
+``selected.txt``   the paths that were requested (used by ``plaingh verify``)
 ``failed.txt``     paths that failed, with the reason
-``manifest.json``  path / size / sha1 of the remote tree (``ghdl manifest``)
+``manifest.json``  path / size / sha1 of the remote tree (``plaingh manifest``)
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import time
 from .paths import local_path
 from .verify import MISSING, check_file
 
-STATE_DIR = ".ghdl"
+STATE_DIR = ".plaingh"
 RUN_FILE = "run.json"
 MANIFEST_FILE = "manifest.json"
 SELECTED_FILE = "selected.txt"
@@ -139,7 +139,7 @@ def scan(root: str, entries, mode: str = "size") -> dict:
 
 
 def disk_usage(root: str) -> tuple[int, int]:
-    """(bytes, file count) actually present under ``root``, ignoring .ghdl/."""
+    """(bytes, file count) actually present under ``root``, ignoring .plaingh/."""
     total = 0
     count = 0
     for base, dirs, files in os.walk(root):
@@ -180,7 +180,7 @@ def read_lfs(root: str) -> list[str]:
 
 
 def orphans(root: str, entries) -> list[str]:
-    """Local files that the remote tree no longer contains (ignoring .ghdl/)."""
+    """Local files that the remote tree no longer contains (ignoring .plaingh/)."""
     expected = {e.path for e in entries}
     found = []
     for base, dirs, files in os.walk(root):

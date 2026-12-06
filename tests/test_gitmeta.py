@@ -1,4 +1,4 @@
-"""Tests for `ghdl attach` (needs git; skipped when git is missing)."""
+"""Tests for `plaingh attach` (needs git; skipped when git is missing)."""
 
 import os
 import shutil
@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ghdl import gitmeta
+from plaingh import gitmeta
 
 
 def git(*args, cwd=None):
@@ -38,13 +38,13 @@ class AttachTest(unittest.TestCase):
         self.bare = os.path.join(self.root, "bare.git")
         git("clone", "-q", "--bare", self.origin, self.bare)
 
-        # A tree that looks exactly like what `ghdl get` produces: files, no .git.
+        # A tree that looks exactly like what `plaingh get` produces: files, no .git.
         self.work = os.path.join(self.root, "work")
-        # ghdl writes raw repository bytes (LF); clone the same way so the
+        # plaingh writes raw repository bytes (LF); clone the same way so the
         # fixture matches what a real download looks like.
         git("clone", "-q", "-c", "core.autocrlf=false", self.bare, self.work)
         gitmeta._rmtree(os.path.join(self.work, ".git"))
-        os.makedirs(os.path.join(self.work, ".ghdl"), exist_ok=True)
+        os.makedirs(os.path.join(self.work, ".plaingh"), exist_ok=True)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -85,7 +85,7 @@ class AttachTest(unittest.TestCase):
         self.assertIn("warning", gitmeta.describe(counts))
 
     def test_renamed_names_are_reported(self):
-        with open(os.path.join(self.work, ".ghdl", "renamed.txt"), "w", encoding="utf-8") as handle:
+        with open(os.path.join(self.work, ".plaingh", "renamed.txt"), "w", encoding="utf-8") as handle:
             handle.write("# original\tstored-as\na*b.txt\ta\uff0ab.txt\n")
         counts = gitmeta.attach(self.work, self.bare, log=lambda *_: None)
         self.assertEqual(counts["renamed"], 1)
@@ -93,7 +93,7 @@ class AttachTest(unittest.TestCase):
 
     def test_state_dir_is_ignored(self):
         gitmeta.attach(self.work, self.bare, log=lambda *_: None)
-        with open(os.path.join(self.work, ".ghdl", "failed.txt"), "w", encoding="utf-8") as handle:
+        with open(os.path.join(self.work, ".plaingh", "failed.txt"), "w", encoding="utf-8") as handle:
             handle.write("x\n")
         status = git("status", "--short", cwd=self.work).stdout.strip()
         self.assertEqual(status, "")

@@ -10,10 +10,10 @@
 ## get —— 下载
 
 ```powershell
-ghdl get owner/repo                 # 下到 ./<仓库名>
-ghdl get owner/repo -o D:\data\x    # 指定目录
-ghdl get https://github.com/owner/repo   # 也接受完整链接
-ghdl get owner/repo@v1.2.0          # 指定分支/tag/提交
+plaingh get owner/repo                 # 下到 ./<仓库名>
+plaingh get owner/repo -o D:\data\x    # 指定目录
+plaingh get https://github.com/owner/repo   # 也接受完整链接
+plaingh get owner/repo@v1.2.0          # 指定分支/tag/提交
 ```
 
 ### 选文件
@@ -34,7 +34,7 @@ ghdl get owner/repo@v1.2.0          # 指定分支/tag/提交
 | `--verify` | `size` | 已有文件的判定：`none`（只存在）/`size`（大小一致）/`sha1`（内容一致） |
 | `-y, --yes` | 关 | 跳过开始前的确认 |
 | `-n, --dry-run` | 关 | 只打印计划 |
-| `--retry-failed` | 关 | 只重试 `DEST/.ghdl/failed.txt` 里的文件 |
+| `--retry-failed` | 关 | 只重试 `DEST/.plaingh/failed.txt` 里的文件 |
 | `-q, --quiet` | 关 | 不输出进度 |
 | `-l, --log FILE` | 无 | 进度同时追加写入文件（5 MiB 轮转） |
 | `--order` | `size-asc` | 下载顺序：`size-asc` / `size-desc` / `path` |
@@ -59,7 +59,7 @@ ghdl get owner/repo@v1.2.0          # 指定分支/tag/提交
 ### 高级
 
 `--token`（或环境变量 `GITHUB_TOKEN`）、`--api-mirror`（API 被墙时指向反代）、
-`--cache-dir` / `--no-cache`（目录树缓存，默认 `%TEMP%\ghdl-cache`，24 小时过期）、
+`--cache-dir` / `--no-cache`（目录树缓存，默认 `%TEMP%\plaingh-cache`，24 小时过期）、
 `--timeout`、`--retries`、`--chunk-size` / `--chunk-threads`（大文件切块，需镜像支持 Range）、
 `--name-policy`（`keep`/`fullwidth`/`skip`/`raise`）、`--control-file`、`--config` / `--no-config`。
 
@@ -67,16 +67,16 @@ ghdl get owner/repo@v1.2.0          # 指定分支/tag/提交
 
 ```powershell
 # 只下 PDF，跳过 7z 分卷，10 MB 以上
-ghdl get owner/repo --include "*.pdf" --exclude "*.7z*" --min-size 10000000
+plaingh get owner/repo --include "*.pdf" --exclude "*.7z*" --min-size 10000000
 
 # 固定 32 并发，静默下载，写日志
-ghdl get owner/repo --threads 32 --quiet --log D:\logs\repo.log
+plaingh get owner/repo --threads 32 --quiet --log D:\logs\repo.log
 
 # 只用某个镜像，跳过探测
-ghdl get owner/repo --mirror gh-proxy.org --pin gh-proxy.org --no-probe
+plaingh get owner/repo --mirror gh-proxy.org --pin gh-proxy.org --no-probe
 
 # 上次有 12 个文件失败，只补这些
-ghdl get owner/repo --retry-failed
+plaingh get owner/repo --retry-failed
 ```
 
 ---
@@ -84,14 +84,14 @@ ghdl get owner/repo --retry-failed
 ## verify —— 校验
 
 ```powershell
-ghdl verify owner/repo -d <目录>                  # 比大小（快）
-ghdl verify owner/repo -d <目录> --check sha1     # 比内容（慢，等价 git hash-object）
-ghdl verify owner/repo -d <目录> -j 16            # 并行哈希
-ghdl verify owner/repo -d <目录> --json           # 机器可读
-ghdl verify owner/repo -d <目录> --all            # 校验整个仓库（默认只校验下载时选过的）
+plaingh verify owner/repo -d <目录>                  # 比大小（快）
+plaingh verify owner/repo -d <目录> --check sha1     # 比内容（慢，等价 git hash-object）
+plaingh verify owner/repo -d <目录> -j 16            # 并行哈希
+plaingh verify owner/repo -d <目录> --json           # 机器可读
+plaingh verify owner/repo -d <目录> --all            # 校验整个仓库（默认只校验下载时选过的）
 ```
 
-**只校验你下过的部分**：`ghdl get` 会把本次选择的文件写进 `DEST/.ghdl/selected.txt`，
+**只校验你下过的部分**：`plaingh get` 会把本次选择的文件写进 `DEST/.plaingh/selected.txt`，
 `verify` 默认只比对这份清单。这样用 `--include` 下了一部分之后，
 不会莫名其妙报"几千个文件缺失"。要看整个仓库的完整性，加 `--all`。
 
@@ -119,9 +119,9 @@ ghdl verify owner/repo -d <目录> --all            # 校验整个仓库（默�
 ## list —— 看目录（不下载）
 
 ```powershell
-ghdl list owner/repo                       # 路径 + 大小
-ghdl list owner/repo --include "*.md"      # 只看 markdown
-ghdl list owner/repo --json                # path/size/sha
+plaingh list owner/repo                       # 路径 + 大小
+plaingh list owner/repo --include "*.md"      # 只看 markdown
+plaingh list owner/repo --json                # path/size/sha
 ```
 
 ---
@@ -129,9 +129,9 @@ ghdl list owner/repo --json                # path/size/sha
 ## mirrors —— 测镜像 / 加镜像
 
 ```powershell
-ghdl mirrors                    # 列出内置镜像
-ghdl mirrors owner/repo         # 用真实文件实测每个镜像
-ghdl mirrors owner/repo --json  # 机器可读
+plaingh mirrors                    # 列出内置镜像
+plaingh mirrors owner/repo         # 用真实文件实测每个镜像
+plaingh mirrors owner/repo --json  # 机器可读
 ```
 
 输出：
@@ -157,13 +157,13 @@ jsdelivr           不可用           0.0 KB/s  分块=False HTTP 403
 **① 测完顺手存下来（推荐）**
 
 ```powershell
-ghdl mirrors owner/repo --add "mine=https://你的站点/{owner}/{repo}/{ref}/{path}" --save
+plaingh mirrors owner/repo --add "mine=https://你的站点/{owner}/{repo}/{ref}/{path}" --save
 ```
 
 ```
 mine               正常            47.7 KB/s  分块=True
 策略=failover 镜像数=6
-已写入 mine=https://... → D:\ghdl.toml
+已写入 mine=https://... → D:\plaingh.toml
 ```
 
 会先用真实文件测速，通过后写进配置文件，以后所有命令自动带上。
@@ -180,10 +180,10 @@ mirrors = [
 **③ 只对这一次命令生效**
 
 ```powershell
-ghdl get owner/repo --mirror "mine=https://你的站点/{path}"
+plaingh get owner/repo --mirror "mine=https://你的站点/{path}"
 
 # 只用自己给的，不用内置的
-ghdl get owner/repo --mirror "mine=https://你的站点/{path}" --no-default-mirrors
+plaingh get owner/repo --mirror "mine=https://你的站点/{path}" --no-default-mirrors
 ```
 
 > `--mirror` 是**追加**：内置的 5 个镜像仍然参与调度。
@@ -204,13 +204,13 @@ ghdl get owner/repo --mirror "mine=https://你的站点/{path}" --no-default-mir
 |---|---|
 | `mirror template must contain {path}` | 模板少了 `{path}` |
 | `不可用 … HTTP 404` | 模板拼错，站点不认这个路径格式（用浏览器打开那条 URL 看看） |
-| 加了镜像速度没变 | `--pin` 指向了别的镜像，或那个镜像本来就慢（看 `ghdl mirrors` 的实测值） |
+| 加了镜像速度没变 | `--pin` 指向了别的镜像，或那个镜像本来就慢（看 `plaingh mirrors` 的实测值） |
 
 ## doctor —— 体检
 
 ```powershell
-ghdl doctor                 # 只查本地：Python、git、配置、磁盘
-ghdl doctor owner/repo      # 再加上 API 端点与每个镜像的实测
+plaingh doctor                 # 只查本地：Python、git、配置、磁盘
+plaingh doctor owner/repo      # 再加上 API 端点与每个镜像的实测
 ```
 
 每项都会给"下一步"。退出码：`0` 没问题，`1` 有 FAIL 项。
@@ -220,9 +220,9 @@ ghdl doctor owner/repo      # 再加上 API 端点与每个镜像的实测
 ## attach —— 补 git 元数据
 
 ```powershell
-ghdl attach owner/repo -d <目录>
-ghdl attach owner/repo -d <目录> --remote https://gh-proxy.org/https://github.com/owner/repo.git
-ghdl attach owner/repo -d <目录> --force --yes    # 替换已有的 .git，不确认
+plaingh attach owner/repo -d <目录>
+plaingh attach owner/repo -d <目录> --remote https://gh-proxy.org/https://github.com/owner/repo.git
+plaingh attach owner/repo -d <目录> --force --yes    # 替换已有的 .git，不确认
 ```
 
 完成后 `git status` 干净、`git log` 有完整历史。原理与注意事项见 [attach.md](attach.md)。
@@ -232,22 +232,22 @@ ghdl attach owner/repo -d <目录> --force --yes    # 替换已有的 .git，不
 ## init —— 生成配置
 
 ```powershell
-ghdl init                 # 写 ./ghdl.toml
-ghdl init D:\cfg\x.toml   # 指定路径
-ghdl init --force         # 覆盖
+plaingh init                 # 写 ./plaingh.toml
+plaingh init D:\cfg\x.toml   # 指定路径
+plaingh init --force         # 覆盖
 ```
 
-优先级：**命令行 > `ghdl.toml` > 内置默认**。配置文件位置：当前目录的 `ghdl.toml`，
-或用户目录（Windows `%APPDATA%\ghdl\ghdl.toml`，Linux/macOS `~/.config/ghdl/ghdl.toml`）。
+优先级：**命令行 > `plaingh.toml` > 内置默认**。配置文件位置：当前目录的 `plaingh.toml`，
+或用户目录（Windows `%APPDATA%\plaingh\plaingh.toml`，Linux/macOS `~/.config/plaingh/plaingh.toml`）。
 
 ---
 
 ## status —— 查看目录里已下了什么
 
 ```powershell
-ghdl status                      # 当前目录
-ghdl status -d D:\Prolet        # 指定目录
-ghdl status -d D:\Prolet --json # 机器可读
+plaingh status                      # 当前目录
+plaingh status -d D:\Prolet        # 指定目录
+plaingh status -d D:\Prolet --json # 机器可读
 ```
 
 ```
@@ -268,12 +268,12 @@ ghdl status -d D:\Prolet --json # 机器可读
 ## resume —— 续传上一次下载
 
 ```powershell
-ghdl resume                      # 在下载目录里执行
-ghdl resume -d D:\Prolet        # 或者指定目录
-ghdl resume -d D:\Prolet --json # 只看记录了什么
+plaingh resume                      # 在下载目录里执行
+plaingh resume -d D:\Prolet        # 或者指定目录
+plaingh resume -d D:\Prolet --json # 只看记录了什么
 ```
 
-`get` 会把本次的仓库、分支、过滤条件、并发等写进 `DEST/.ghdl/run.json`，
+`get` 会把本次的仓库、分支、过滤条件、并发等写进 `DEST/.plaingh/run.json`，
 `resume` 读出来原样再跑一次，所以不用重新敲长命令。找不到记录时退出码 2。
 
 ---
@@ -281,30 +281,30 @@ ghdl resume -d D:\Prolet --json # 只看记录了什么
 ## sync —— 只下新增/变更的文件
 
 ```powershell
-ghdl sync owner/repo -d D:\mirror            # 增量更新
-ghdl sync owner/repo -d D:\mirror -n         # 只看计划
-ghdl sync owner/repo -d D:\mirror --check sha1   # 按内容判断（慢但准）
-ghdl sync owner/repo -d D:\mirror --delete   # 同时删除仓库里已没有的文件
+plaingh sync owner/repo -d D:\mirror            # 增量更新
+plaingh sync owner/repo -d D:\mirror -n         # 只看计划
+plaingh sync owner/repo -d D:\mirror --check sha1   # 按内容判断（慢但准）
+plaingh sync owner/repo -d D:\mirror --delete   # 同时删除仓库里已没有的文件
 ```
 
 ```
-同步 plainfate/ghdl @ main
+同步 plainfate/plaingh @ main
   新增 26，变更 3，未变 7，仓库已无 0
   需要下载 197.8 KiB
 ```
 
 默认按**大小**判断是否变化（秒级）；`--check sha1` 会读全部本地文件算哈希。
-同步结束后会刷新 `DEST/.ghdl/manifest.json`。
+同步结束后会刷新 `DEST/.plaingh/manifest.json`。
 
 ---
 
 ## clean —— 清理残留
 
 ```powershell
-ghdl clean -d D:\Prolet             # 只清 *.part
-ghdl clean -d D:\Prolet --state     # 连状态文件一起清
-ghdl clean -d D:\Prolet --cache     # 顺便清目录树缓存
-ghdl clean -d D:\Prolet -y --json
+plaingh clean -d D:\Prolet             # 只清 *.part
+plaingh clean -d D:\Prolet --state     # 连状态文件一起清
+plaingh clean -d D:\Prolet --cache     # 顺便清目录树缓存
+plaingh clean -d D:\Prolet -y --json
 ```
 
 默认会先问一次；`-y` 直接执行。清理前会告诉你将释放多少空间。
@@ -314,15 +314,15 @@ ghdl clean -d D:\Prolet -y --json
 ## repos —— 列出某人的仓库
 
 ```powershell
-ghdl repos plainfate --limit 10
-ghdl repos plainfate --sort pushed --json
+plaingh repos plainfate --limit 10
+plaingh repos plainfate --sort pushed --json
 ```
 
 ```
 plainfate 有 5 个仓库：
 仓库           大小       默认分支  更新于
 -------------  ---------  --------  ----------
-ghdl           157.0 KiB  main      2026-12-05
+plaingh           157.0 KiB  main      2026-12-05
 Prolet         26.7 GiB   master    2026-11-14
 ```
 
@@ -333,12 +333,12 @@ Prolet         26.7 GiB   master    2026-11-14
 ## config —— 读写配置
 
 ```powershell
-ghdl config show                     # 当前生效的设置（含来源）
-ghdl config get threads              # 读一个键
-ghdl config set threads 16           # 写一个键（没有文件会创建）
-ghdl config unset threads            # 删掉，回到默认
-ghdl config path                     # 配置文件会在哪
-ghdl config show --file D:\my.toml  # 指定文件
+plaingh config show                     # 当前生效的设置（含来源）
+plaingh config get threads              # 读一个键
+plaingh config set threads 16           # 写一个键（没有文件会创建）
+plaingh config unset threads            # 删掉，回到默认
+plaingh config path                     # 配置文件会在哪
+plaingh config show --file D:\my.toml  # 指定文件
 ```
 
 ---
@@ -346,10 +346,10 @@ ghdl config show --file D:\my.toml  # 指定文件
 ## manifest —— 文件清单
 
 ```powershell
-ghdl manifest owner/repo -d D:\Prolet          # 写入 DEST/.ghdl/manifest.json
-ghdl manifest owner/repo -d D:\Prolet -o m.json  # 写到别处
-ghdl manifest owner/repo -d D:\Prolet --check  # 和上次的清单比差异
-ghdl manifest owner/repo -d D:\Prolet --json   # 输出整份清单
+plaingh manifest owner/repo -d D:\Prolet          # 写入 DEST/.plaingh/manifest.json
+plaingh manifest owner/repo -d D:\Prolet -o m.json  # 写到别处
+plaingh manifest owner/repo -d D:\Prolet --check  # 和上次的清单比差异
+plaingh manifest owner/repo -d D:\Prolet --json   # 输出整份清单
 ```
 
 清单含 `path / size / sha1`，可用于核对、审计，或作为 `status` 的比对基准。
@@ -375,25 +375,25 @@ ghdl manifest owner/repo -d D:\Prolet --json   # 输出整份清单
 ```
 DEST/
 ├── …                    下载的文件（保持仓库原结构）
-└── .ghdl/
+└── .plaingh/
     ├── failed.txt       失败清单：路径<TAB>原因
     ├── renamed.txt      被改名的文件对照（Windows）
     ├── selected.txt     本次选择的文件清单（verify 默认按它校验）
     └── control          运行中写命令的小文件
 ```
 
-`.ghdl/` 会被 `attach` 自动加进 `.git/info/exclude`，不会出现在 `git status` 里。
+`.plaingh/` 会被 `attach` 自动加进 `.git/info/exclude`，不会出现在 `git status` 里。
 
 ### 运行中改参数
 
 下载时在另一个窗口写这个文件，2 秒内生效：
 
 ```powershell
-Set-Content DEST\.ghdl\control "switch gh-proxy.com"   # 换镜像
-Set-Content DEST\.ghdl\control "strategy rotate"       # 轮流用
-Set-Content DEST\.ghdl\control "threads 16"            # 改并发
-Set-Content DEST\.ghdl\control "pause"                 # 暂停
-Set-Content DEST\.ghdl\control "resume"                # 继续
+Set-Content DEST\.plaingh\control "switch gh-proxy.com"   # 换镜像
+Set-Content DEST\.plaingh\control "strategy rotate"       # 轮流用
+Set-Content DEST\.plaingh\control "threads 16"            # 改并发
+Set-Content DEST\.plaingh\control "pause"                 # 暂停
+Set-Content DEST\.plaingh\control "resume"                # 继续
 ```
 
 每行执行一次后文件会被清空，所以不会重复触发。

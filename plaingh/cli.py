@@ -32,7 +32,7 @@ from .verify import MISSING, OK, SHA, SIZE, check_file
 REPO_RE = re.compile(r"([^/]+)/([^/@]+?)(?:\.git)?(?:@([^/]+))?$")
 
 # Chinese is the default: this project is written for Chinese users.
-_LANG = os.environ.get("GHDL_LANG", "zh")
+_LANG = os.environ.get("PLAINGH_LANG", "zh")
 
 
 def m(name: str, **kwargs) -> str:
@@ -350,7 +350,7 @@ def _get_args(**overrides) -> argparse.Namespace:
     base = dict(
         dest=None, ref="HEAD", include=None, exclude=None, limit=0, timeout=60.0,
         token=None, api_mirror=None,
-        cache_dir=os.path.join(tempfile.gettempdir(), "ghdl-cache"), no_cache=False,
+        cache_dir=os.path.join(tempfile.gettempdir(), "plaingh-cache"), no_cache=False,
         config=None, no_config=False, mirror=None, mirror_strategy=None, pin=None,
         threads=None, verify=None, yes=True, retry_failed=False, no_probe=False,
         dry_run=False, quiet=False, lang=None, log=None, min_size=0, max_size=0,
@@ -597,7 +597,7 @@ def cmd_init(args) -> int:
         return 1
     written = config_mod.write_template(target)
     print("wrote %s" % written)
-    print("next: edit it, then run `ghdl get owner/repo -o DIR`")
+    print("next: edit it, then run `plaingh get owner/repo -o DIR`")
     return 0
 
 
@@ -832,7 +832,7 @@ def cmd_clean(args) -> int:
             if os.path.exists(full):
                 state_files.append(full)
 
-    cache_dir = os.path.join(tempfile.gettempdir(), "ghdl-cache")
+    cache_dir = os.path.join(tempfile.gettempdir(), "plaingh-cache")
     cache_hit = args.cache and os.path.isdir(cache_dir)
 
     payload = {"dest": os.path.abspath(root), "part_files": len(parts),
@@ -1015,12 +1015,12 @@ def cmd_manifest(args) -> int:
 
 def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="ghdl",
+        prog="plaingh",
         description="Parallel, resumable downloader for GitHub repository trees "
                     "(built for throttled mirrors).",
         epilog="Exit codes: 0 ok · 1 some files failed · 2 bad arguments/config · "
                "3 no usable mirror · 4 not enough disk space · 130 interrupted. "
-               "Config: ./ghdl.toml or %s" % config_mod.user_config_path())
+               "Config: ./plaingh.toml or %s" % config_mod.user_config_path())
 
     def opt(target, *flags, adv=False, **kwargs):
         if adv and not advanced:
@@ -1029,7 +1029,7 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
             kwargs["help"] = m(kwargs["help"]) if kwargs["help"].startswith("help.") else kwargs["help"]
         target.add_argument(*flags, **kwargs)
 
-    opt(parser, "--version", action="version", version="ghdl " + __version__)
+    opt(parser, "--version", action="version", version="plaingh " + __version__)
     opt(parser, "--lang", choices=messages.LANGS, default=None, help="help.lang")
     opt(parser, "--help-all", action="store_true",
         help="show every option, including advanced ones")
@@ -1047,11 +1047,11 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
             help="GitHub token (or GITHUB_TOKEN)")
         opt(sub, "--api-mirror", default=None,
             help="help.api_mirror")
-        opt(sub, "--cache-dir", default=os.path.join(tempfile.gettempdir(), "ghdl-cache"),
+        opt(sub, "--cache-dir", default=os.path.join(tempfile.gettempdir(), "plaingh-cache"),
             adv=True, help="where to cache tree listings (default: %(default)s)")
         opt(sub, "--no-cache", action="store_true", adv=True,
             help="ignore and skip the tree cache")
-        opt(sub, "--version", action="version", version="ghdl " + __version__)
+        opt(sub, "--version", action="version", version="plaingh " + __version__)
         opt(sub, "--config", default=None, adv=True, help="config file to read (default: auto)")
         opt(sub, "--no-config", action="store_true", adv=True,
             help="ignore any config file")
@@ -1068,7 +1068,7 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
             default=None, help="help.no_default_mirrors")
 
     subs = parser.add_subparsers(dest="command")
-    parser._ghdl_subs = []
+    parser._plaingh_subs = []
 
     get = subs.add_parser(
         "get",
@@ -1111,12 +1111,12 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
              "(default: DEST/%s/%s)" % (pool.STATE_DIR, mirrors_mod.CONTROL_FILE))
     get.epilog = (
         "examples:\n"
-        "  ghdl get owner/repo                     # into ./repo\n"
-        "  ghdl get owner/repo -o D:\\data -y      # pick the directory, no prompt\n"
-        "  ghdl get owner/repo --include '*.pdf'    # only PDFs\n"
-        "  ghdl get owner/repo --max-size 50M       # skip large files\n"
-        "  ghdl get owner/repo -j 32 -q             # 32 workers, quiet\n"
-        "  ghdl get owner/repo --retry-failed       # only what failed last time\n")
+        "  plaingh get owner/repo                     # into ./repo\n"
+        "  plaingh get owner/repo -o D:\\data -y      # pick the directory, no prompt\n"
+        "  plaingh get owner/repo --include '*.pdf'    # only PDFs\n"
+        "  plaingh get owner/repo --max-size 50M       # skip large files\n"
+        "  plaingh get owner/repo -j 32 -q             # 32 workers, quiet\n"
+        "  plaingh get owner/repo --retry-failed       # only what failed last time\n")
     get.set_defaults(func=cmd_get)
 
     listing = subs.add_parser("list", help="list the tree without downloading")
@@ -1141,8 +1141,8 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
         help="check the whole repository, not just what the last download selected")
     verify.epilog = (
         "examples:\n"
-        "  ghdl verify owner/repo -d repo            # compare sizes (seconds)\n"
-        "  ghdl verify owner/repo -d repo --check sha1   # compare contents\n")
+        "  plaingh verify owner/repo -d repo            # compare sizes (seconds)\n"
+        "  plaingh verify owner/repo -d repo --check sha1   # compare contents\n")
     verify.set_defaults(func=cmd_verify)
 
     mirrors = subs.add_parser("mirrors", help="show or probe mirror endpoints")
@@ -1152,7 +1152,7 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
     opt(mirrors, "--timeout", type=float, default=None)
     opt(mirrors, "--token", default=None)
     opt(mirrors, "--api-mirror", default=None)
-    opt(mirrors, "--cache-dir", default=os.path.join(tempfile.gettempdir(), "ghdl-cache"))
+    opt(mirrors, "--cache-dir", default=os.path.join(tempfile.gettempdir(), "plaingh-cache"))
     opt(mirrors, "--no-cache", action="store_true")
     opt(mirrors, "--config", default=None)
     opt(mirrors, "--no-config", action="store_true")
@@ -1163,9 +1163,9 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
         help="help.mirror_save")
     mirrors.epilog = (
         "examples:\n"
-        "  ghdl mirrors owner/repo                                   # test the built-ins\n"
-        "  ghdl mirrors owner/repo --add 'mine=https://host/{path}'  # test a new one\n"
-        "  ghdl mirrors owner/repo --add 'mine=https://host/{path}' --save   # and keep it\n")
+        "  plaingh mirrors owner/repo                                   # test the built-ins\n"
+        "  plaingh mirrors owner/repo --add 'mine=https://host/{path}'  # test a new one\n"
+        "  plaingh mirrors owner/repo --add 'mine=https://host/{path}' --save   # and keep it\n")
     mirrors.set_defaults(func=cmd_mirrors)
 
     doctor = subs.add_parser("doctor", help="check python, git, API, mirrors and disk")
@@ -1180,7 +1180,7 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
     opt(doctor, "--json", action="store_true", help="help.json")
     doctor.set_defaults(func=cmd_doctor, cache_dir=None, no_cache=True)
 
-    attach = subs.add_parser("attach", help="add .git to a tree downloaded by ghdl")
+    attach = subs.add_parser("attach", help="add .git to a tree downloaded by plaingh")
     common(attach)
     opt(attach, "-d", "--dest", default=None,
         help="directory holding the downloaded tree (default: ./<repo>)")
@@ -1227,15 +1227,15 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
     opt(sync, "--json", action="store_true", help="help.json")
     sync.epilog = (
         "examples:\n"
-        "  ghdl sync owner/repo -d D:\\mirror        # fetch what changed\n"
-        "  ghdl sync owner/repo -d D:\\mirror -n     # show the plan only\n"
-        "  ghdl sync owner/repo -d D:\\mirror --delete   # also drop removed files\n")
+        "  plaingh sync owner/repo -d D:\\mirror        # fetch what changed\n"
+        "  plaingh sync owner/repo -d D:\\mirror -n     # show the plan only\n"
+        "  plaingh sync owner/repo -d D:\\mirror --delete   # also drop removed files\n")
     sync.set_defaults(func=cmd_sync)
 
     clean = subs.add_parser("clean", help="remove .part leftovers and stale state")
     opt(clean, "-d", "--dest", default=".", metavar="DIR", help="directory to clean")
     opt(clean, "--state", action="store_true",
-        help="also delete .ghdl/run.json, manifest, failed/renamed lists")
+        help="also delete .plaingh/run.json, manifest, failed/renamed lists")
     opt(clean, "--cache", action="store_true", help="also clear the tree cache")
     opt(clean, "--yes", "-y", action="store_true", help="do not ask")
     opt(clean, "--json", action="store_true", help="help.json")
@@ -1252,7 +1252,7 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
     opt(repos, "--timeout", type=float, default=None, help="help.timeout")
     repos.set_defaults(func=cmd_repos, mirror=None)
 
-    cfg = subs.add_parser("config", help="show or edit ghdl.toml")
+    cfg = subs.add_parser("config", help="show or edit plaingh.toml")
     opt(cfg, "action", choices=("show", "get", "set", "unset", "path"),
         help="show | get KEY | set KEY VALUE | unset KEY | path")
     opt(cfg, "key", nargs="?", help="configuration key")
@@ -1265,18 +1265,18 @@ def build_parser(advanced: bool = False) -> argparse.ArgumentParser:
     common(manifest)
     opt(manifest, "-o", "-d", "--dest", default=None, metavar="DIR", help="help.dest")
     opt(manifest, "--output", default=None, metavar="FILE",
-        help="write the manifest here instead of DEST/.ghdl/manifest.json")
+        help="write the manifest here instead of DEST/.plaingh/manifest.json")
     opt(manifest, "--check", action="store_true",
         help="compare the remote tree with the stored manifest")
     opt(manifest, "--json", action="store_true", help="help.json")
     manifest.set_defaults(func=cmd_manifest, mirror=None)
 
-    init = subs.add_parser("init", help="write a starter ghdl.toml")
+    init = subs.add_parser("init", help="write a starter plaingh.toml")
     opt(init, "path", nargs="?", default=config_mod.FILENAME)
     opt(init, "--force", action="store_true")
     init.set_defaults(func=cmd_init, mirror=None)
 
-    parser._ghdl_subs = [get, listing, verify, mirrors, doctor, attach, init,
+    parser._plaingh_subs = [get, listing, verify, mirrors, doctor, attach, init,
                          status, resume, sync, clean, repos, cfg, manifest]
     return parser
 
@@ -1290,7 +1290,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if "--help-all" in argv:
         build_parser(advanced=True).print_help()
-        for sub in getattr(build_parser(advanced=True), "_ghdl_subs", []):
+        for sub in getattr(build_parser(advanced=True), "_plaingh_subs", []):
             print("\n" + "=" * 78)
             sub.print_help()
         return 0
